@@ -22,6 +22,7 @@ import {
   type IpacShadowWorkflowStatus,
   type ProcessInformation
 } from "./utils/projectPersistence"
+import { HandoffNote } from "./components/HandoffNote"
 
 type ProcessInformationState =
   | { status: "idle" | "loading" }
@@ -452,11 +453,16 @@ export default function IpacPermitStartPage() {
       <div className="app__inner">
         <header className="permit-start-page__header">
           <p className="permit-start-page__eyebrow">FWS ESA consultation</p>
-          <h1>Start this permit.</h1>
+          <h1>Start This Consultation</h1>
           <p>
             This shadow workflow tracks the IPaC endangered species consultation inside HelpPermitMe
             while the user completes the authoritative external steps in IPaC.
           </p>
+          <HandoffNote
+            sends="Your saved project's footprint (a line or polygon) to the IPaC beta service."
+            nextOwner="You. IPaC returns a link where you continue the consultation with Login.gov."
+            youDo="Open the IPaC link to complete the official steps there, then mark each milestone here to keep your record up to date. Marking a milestone here does not perform the official IPaC action."
+          />
         </header>
         <section className="permit-start-page__content">
           <section className="permit-start-page__panel">

@@ -503,3 +503,15 @@
   color: var(--pic-ink);
   box-shadow: none;
 }
+
+:root[data-design-theme="pic"] .permit-start-page__warning {
+  background: var(--pic-warning-lighter);
+  border: 0;
+  border-left: 8px solid var(--pic-warning);
+  border-radius: 0;
+  color: var(--pic-ink);
+}
+
+:root[data-design-theme="pic"] .permit-start-page__warning :is(p, strong) {
+  color: var(--pic-ink);
+}
