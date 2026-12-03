@@ -33,6 +33,7 @@ import { loadProjectPortalState } from "./utils/projectPersistence"
 import { ProjectPersistenceError, type ProcessInformation } from "./utils/projectPersistence"
 import type { GeospatialResultsState } from "./types/geospatial"
 import { useDialogFocus } from "./hooks/useDialogFocus"
+import { HandoffNote } from "./components/HandoffNote"
 
 const ROW_AUTHORIZATION_SF299_TITLE = `${ROW_AUTHORIZATION_LABEL} (SF-299)`
 
@@ -623,12 +624,17 @@ export default function PermitStartPage() {
       <div className="app__inner">
         <header className="permit-start-page__header">
           <p className="permit-start-page__eyebrow">{ROW_AUTHORIZATION_SF299_TITLE}</p>
-          <h1>Start this permit.</h1>
+          <h1>Start This Permit</h1>
           <p>
             Use this checklist item to kick off the PermitFast {ROW_AUTHORIZATION_LABEL}{" "}
             workflow, a phased digitization of Standard Form 299. Review the process model and
             form sections below before advancing the application.
           </p>
+          <HandoffNote
+            sends="Your project information, location and screening summaries, and any files you attach to the application."
+            nextOwner="PermitFast, the agency's demonstration system for Right of Way Authorization (SF-299) applications."
+            youDo="Sign in with your PermitFast demo account, complete each SF-299 section, and submit. If the application is returned, its feedback appears on this page so you can correct it and resubmit."
+          />
         </header>
         <section className="permit-start-page__content">
           <section className="permit-start-page__panel">

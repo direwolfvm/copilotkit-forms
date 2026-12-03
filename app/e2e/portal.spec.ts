@@ -29,8 +29,8 @@ async function expectNoOverlap(a: Locator, b: Locator) {
 
 test.describe("project portal", () => {
   test.beforeEach(async ({ page }) => {
-    // The guided site tour auto-launches for first-time visitors and its overlay
-    // intercepts pointer events; mark it complete before the app boots.
+    // The guided tour no longer opens on its own; the flag is kept so older builds behave
+    // the same when this suite runs against them.
     await page.addInitScript(() => {
       window.localStorage.setItem("portalSiteTourComplete", "true")
     })
@@ -41,13 +41,18 @@ test.describe("project portal", () => {
   }) => {
     await page.goto("/portal/new")
 
-    // The action bar is visible outside the cards with both primary actions.
+    // A new project opens on the Project Details step of the side navigation.
+    const stepNav = page.getByRole("navigation", { name: "Project steps" })
+    await expect(stepNav.getByRole("button", { name: "Project Details" })).toHaveAttribute("aria-current", "step")
+
+    // The action bar stays visible outside the step cards.
     const actionbar = page.locator(".portal-actionbar")
     await expect(actionbar).toBeVisible()
     const saveButton = actionbar.getByRole("button", { name: "Save project data" })
-    const submitButton = actionbar.getByRole("button", { name: "Submit pre-screening" })
     await expect(saveButton).toBeEnabled()
-    await expect(submitButton).toBeDisabled()
+
+    // Required-field messages do not appear before the person tries to save.
+    await expect(page.getByText("This field is required.")).toHaveCount(0)
 
     // Typing a title triggers auto-save (2.5s debounce) without pressing any button.
     await page.locator("#root_title").fill(TEST_TITLE)
@@ -56,29 +61,23 @@ test.describe("project portal", () => {
       { timeout: 15_000 }
     )
 
-    // Auto-save generated a project identifier and enabled pre-screening submission.
+    // Auto-save generated a project identifier.
     const projectId = await page.locator("#root_id").inputValue()
     expect(projectId).toMatch(/^\d{8}$/)
-    await expect(submitButton).toBeEnabled()
 
-    // Existing-project view: core summary expanded, others collapsed, all editable.
+    // Existing projects open on the case overview; the project bar names the project.
     await page.goto(`/portal/${projectId}`)
-    // Wait for the persisted project state (including the seeded checklist) to hydrate.
-    await expect(cardByTitle(page, "Core Project Data")).toContainText(TEST_TITLE, {
-      timeout: 15_000
-    })
-    const coreCard = cardByTitle(page, "Core Project Data")
-    await expect(coreCard.locator(".collapsible-card__toggle")).toHaveAttribute(
-      "aria-expanded",
-      "true"
-    )
-    const locationCard = cardByTitle(page, "Location and Geospatial Data")
-    await expect(locationCard.locator(".collapsible-card__toggle")).toHaveAttribute(
-      "aria-expanded",
-      "false"
-    )
+    await expect(page.locator(".project-bar__title")).toHaveText(TEST_TITLE, { timeout: 15_000 })
+    await expect(stepNav.getByRole("button", { name: "Project Overview" })).toHaveAttribute("aria-current", "step")
 
-    // Entering edit mode expands the pane; finishing keeps the summary expanded.
+    // Project Details shows the saved summary.
+    await stepNav.getByRole("button", { name: "Project Details" }).click()
+    await expect(cardByTitle(page, "Core Project Data")).toContainText(TEST_TITLE)
+
+    // Each step shows its card expanded; editing keeps it expanded.
+    await stepNav.getByRole("button", { name: "Location and Screening" }).click()
+    const locationCard = cardByTitle(page, "Location and Geospatial Data")
+    await expect(locationCard.locator(".collapsible-card__toggle")).toHaveAttribute("aria-expanded", "true")
     await locationCard.getByRole("button", { name: "Edit" }).click()
     const locationEditCard = cardByTitle(page, "Location and Geospatial Data")
     await expect(locationEditCard.locator(".collapsible-card__toggle")).toHaveAttribute(
@@ -91,8 +90,8 @@ test.describe("project portal", () => {
     ).toHaveAttribute("aria-expanded", "true")
 
     // Section 106 is seeded with the other integrated workflows and carries the project id.
-    const checklistCard = cardByTitle(page, "Permitting Checklist")
-    await checklistCard.locator(".collapsible-card__toggle").click()
+    await page.getByRole("button", { name: "Next: Documents" }).click()
+    await page.getByRole("button", { name: "Next: Permitting Checklist" }).click()
     const section106Link = page.getByRole("link", { name: "Start this permit — DEMO" })
     await expect(section106Link).toBeVisible()
     await expect(section106Link).toHaveAttribute(
@@ -112,6 +111,11 @@ test.describe("project portal", () => {
         }
       }
     }
+
+    // Review and Submit lists every step and offers the submission.
+    await stepNav.getByRole("button", { name: "Review and Submit" }).click()
+    await expect(page.getByRole("button", { name: "Project Details", exact: false }).first()).toBeVisible()
+    await expect(page.getByRole("button", { name: "Submit Pre-Screening" })).toBeEnabled()
 
     // Delete the project from the Projects page (also keeps the demo data clean).
     await page.goto("/projects")

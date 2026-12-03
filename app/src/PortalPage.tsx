@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { Link, useParams } from "react-router-dom"
+import { Link, useParams, useSearchParams } from "react-router-dom"
 import type { ChangeEvent, FormEvent, ReactNode } from "react"
 import Form from "@rjsf/core"
 import type { IChangeEvent } from "@rjsf/core"
 import validator from "@rjsf/validator-ajv8"
 import { transformProjectFormErrors } from "./utils/formErrors"
 import { PicFieldTemplate } from "./components/PicFieldTemplate"
+import { StepSideNav, type StepNavGroup } from "./components/StepSideNav"
+import { ReviewAccordion } from "./components/ReviewAccordion"
+import { CoreReviewSummary } from "./components/CoreReviewSummary"
 import introJs from "intro.js"
 import "intro.js/introjs.css"
 import {
@@ -1114,6 +1117,9 @@ function ProcessInformationModal({
 function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotProps) {
   // Required-field messages appear only after the person tries to save (PIC Design System rule).
   const [hasAttemptedSave, setHasAttemptedSave] = useState(false)
+  // Submission blocks only on required project details; the navigation marks them after a submit attempt.
+  const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false)
+  const [searchParams, setSearchParams] = useSearchParams()
   const { projectId } = useParams<{ projectId?: string }>()
   const isMountedRef = useRef(true)
   const [formData, setFormData] = useState<ProjectFormData>(() => {
@@ -1165,7 +1171,7 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
   const autoSaveBaselineRef = useRef<{ projectId?: string; serialized: string } | null>(null)
   // The last content auto-save attempted — prevents retry loops when a save fails.
   const autoSaveLastAttemptRef = useRef<string | undefined>(undefined)
-  const [lastEditedPane, setLastEditedPane] = useState<EditablePane | null>(null)
+  const [, setLastEditedPane] = useState<EditablePane | null>(null)
   const [decisionSubmitState, setDecisionSubmitState] = useState<DecisionSubmitState>({ status: "idle" })
   const [hasSavedSnapshot, setHasSavedSnapshot] = useState<boolean>(() =>
     projectId && persistedProjectFormState ? persistedProjectFormState.hasSavedSnapshot : false
@@ -3120,135 +3126,69 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
 
   const hasGeometry = Boolean(formData.location_object)
 
-  return (
-    <CopilotSidebar
-      instructions={instructions}
-      suggestions={conversationStarters}
-      defaultOpen={isNewProject}
-      clickOutsideToClose={false}
-      labels={{ title: "Permitting Copilot" }}
-      RenderSuggestionsList={ConversationStartersList}
-    >
-      <CopilotOpenSync requestKey={copilotOpenRequest} />
-      <main className="app">
-        <div className="app__inner">
-          <header className="app-header">
-            <div>
-              <h1>Project Portal</h1>
-              <p>
-                Review core project data, location, permitting, and environmental review information in one place. Open edit mode on any pane when you want the Copilot and form controls to help update it.
-              </p>
-            </div>
-            <div className="actions">
-              <button type="button" className="usa-button secondary" onClick={() => startPortalTour()}>
-                Take a tour
-              </button>
-              <button type="button" className="usa-button usa-button--outline secondary" onClick={handleReset}>
-                Reset form
-              </button>
-              {isSaving ? (
-                <span className="status" aria-live="polite">Saving…</span>
-              ) : saveError ? (
-                <span className="status status--error" role="alert">{saveError}</span>
-              ) : lastSaved ? (
-                <span className="status">Last saved {lastSaved}</span>
-              ) : null}
-            </div>
-          </header>
-
-          <PortalProgressIndicator
-            progress={portalProgress}
-            coreProjectDataStarted={coreProjectDataStarted}
-            coreProjectDataComplete={coreProjectDataComplete}
-            locationEstablished={locationEstablished}
-            permittingChecklistCreated={permittingChecklistCreated}
-            environmentalReviewComplete={environmentalReviewComplete}
-          />
-
-          {projectLoadState.status === "loading" ? (
-            <div className="usa-alert usa-alert--info usa-alert--slim" role="status" aria-live="polite">
-              <div className="usa-alert__body">
-                <p className="usa-alert__text">Loading project data…</p>
-              </div>
-            </div>
-          ) : null}
-
-          {projectLoadState.status === "error" ? (
-            <div className="usa-alert usa-alert--error" role="alert">
-              <div className="usa-alert__body">
-                <h3 className="usa-alert__heading">Unable to load project data.</h3>
-                <p className="usa-alert__text">{projectLoadState.message ?? "Please try again."}</p>
-              </div>
-            </div>
-          ) : null}
-
-          {showRuntimeWarning ? (
-            <div className="usa-alert usa-alert--warning usa-alert--slim" role="alert">
-              <div className="usa-alert__body">
-                <h3 className="usa-alert__heading">Copilot runtime URL not configured.</h3>
-                <p className="usa-alert__text">
-                  Set <code>VITE_COPILOTKIT_RUNTIME_URL</code> in <code>.env</code>. The form will continue to work
-                  without live Copilot responses.
-                </p>
-              </div>
-            </div>
-          ) : null}
-
-          <div className="portal-actionbar" role="region" aria-label="Project save and submit actions">
-            <div className="portal-actionbar__status" aria-live="polite">
-              {isSaving ? (
-                <span className="portal-actionbar__saving">Saving…</span>
-              ) : saveError ? (
-                <span className="portal-actionbar__error" role="alert">
-                  {saveError}
-                </span>
-              ) : lastSaved ? (
-                <span className="portal-actionbar__saved">All changes saved · {lastSaved}</span>
-              ) : (
-                <span className="portal-actionbar__unsaved">
-                  Changes save automatically once the project has a title.
-                </span>
-              )}
-              {decisionSubmitState.status !== "idle" && decisionSubmitState.message ? (
-                <span
-                  className={`portal-actionbar__prescreening${
-                    decisionSubmitState.status === "error" ? " portal-actionbar__error" : ""
-                  }`}
-                  role={decisionSubmitState.status === "error" ? "alert" : undefined}
-                >
-                  {decisionSubmitState.message}
-                </span>
-              ) : null}
-            </div>
-            <div className="portal-actionbar__buttons">
-              <button
-                type="button"
-                className="usa-button usa-button--outline secondary"
-                onClick={handleSaveNow}
-                disabled={isSaving}
-              >
-                {isSaving ? "Saving…" : "Save project data"}
-              </button>
-              <button
-                type="button"
-                className="usa-button primary"
-                onClick={() => void handleSubmitPreScreeningData()}
-                disabled={!hasSavedSnapshot || decisionSubmitState.status === "saving" || isSaving}
-                title={
-                  !hasSavedSnapshot
-                    ? "Save the project data before submitting pre-screening."
-                    : undefined
-                }
-              >
-                {decisionSubmitState.status === "saving" && decisionSubmitState.action === "submit"
-                  ? "Submitting…"
-                  : "Submit pre-screening"}
-              </button>
-            </div>
-          </div>
-
-          <section className="content">
-            {isPaneEditing("core") ? (
+  const locationSummary = (
+<div className="portal-static-panel">
+                    <div className="portal-static-panel__section">
+                      <h3>Location Description</h3>
+                      <p>{formData.location_text?.trim() || "Not provided."}</p>
+                    </div>
+                    <div className="portal-static-panel__section">
+                      <h3>Geometry</h3>
+                      <p>{hasGeometry ? "Project geometry is attached." : "No project geometry attached yet."}</p>
+                      {projectGisUpload.uploadedFile?.fileName ? (
+                        <p className="portal-static-panel__meta">
+                          Uploaded file: {projectGisUpload.uploadedFile.fileName}
+                        </p>
+                      ) : null}
+                    </div>
+                    <div className="portal-static-panel__section portal-static-panel__section--full">
+                      <GeospatialResultsPanel geospatialResults={geospatialResults} />
+                    </div>
+                  </div>
+  )
+  const checklistSummary = (
+<div className="portal-static-panel">
+                  {!permitChecklistItems.length ? (
+                    <p>No checklist items yet.</p>
+                  ) : (
+                    <ul className="portal-static-list">
+                      {permitChecklistItems.map((item) => (
+                        <li key={item.id} className="portal-static-list__item">
+                          <div>
+                            <p className="portal-static-list__title">{item.label}</p>
+                            <p className="portal-static-list__meta">
+                              {item.completed ? "Marked complete" : "Not complete"}
+                              {item.notes ? ` • ${item.notes}` : ""}
+                            </p>
+                          </div>
+                          {item.link ? (
+                            <Link className="checklist-panel__link" to={item.link.href}>
+                              {item.link.label}
+                            </Link>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+  )
+  const environmentSummary = (
+<div className="portal-static-panel">
+                  <div className="portal-static-panel__section">
+                    <h3>{nepaFieldConfigs.nepa_categorical_exclusion_code?.title ?? "Categorical Exclusion"}</h3>
+                    <p>{formData.nepa_categorical_exclusion_code?.trim() || "Not provided."}</p>
+                  </div>
+                  <div className="portal-static-panel__section">
+                    <h3>{nepaFieldConfigs.nepa_conformance_conditions?.title ?? "Conditions for Conformance"}</h3>
+                    <p>{formData.nepa_conformance_conditions?.trim() || "Not provided."}</p>
+                  </div>
+                  <div className="portal-static-panel__section portal-static-panel__section--full">
+                    <h3>{nepaFieldConfigs.nepa_extraordinary_circumstances?.title ?? "Environmental Narrative"}</h3>
+                    <p>{formData.nepa_extraordinary_circumstances?.trim() || "Not provided."}</p>
+                  </div>
+                </div>
+  )
+  const coreStepContent = isPaneEditing("core") ? (
               <CollapsibleCard
                 className="form-panel"
                 title="Core Project Data"
@@ -3296,19 +3236,6 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                       <button
                         type="button"
                         className="usa-button usa-button--outline secondary"
-                        onClick={handleOpenDocumentModal}
-                        disabled={!canUploadDocument}
-                        title={
-                          !canUploadDocument
-                            ? "Save the project data before uploading documents."
-                            : undefined
-                        }
-                      >
-                        Upload supporting document
-                      </button>
-                      <button
-                        type="button"
-                        className="usa-button usa-button--outline secondary"
                         onClick={handleGenerateProjectReport}
                         disabled={!canGenerateReport || isGeneratingReport}
                         title={
@@ -3336,41 +3263,6 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                         </span>
                       ) : null}
                     </div>
-                    {supportingDocuments.length > 0 ? (
-                      <div className="supporting-documents" aria-live="polite">
-                        <p className="supporting-documents__heading">Uploaded documents</p>
-                        <ul className="supporting-documents__list">
-                          {supportingDocuments.map((document) => {
-                            const uploadedAt = formatDocumentTimestamp(document.uploadedAt)
-                            const fileSizeLabel = formatFileSize(document.fileSize)
-                            const metaParts: string[] = []
-                            if (document.fileName) {
-                              metaParts.push(document.fileName)
-                            }
-                            if (fileSizeLabel) {
-                              metaParts.push(fileSizeLabel)
-                            }
-                            if (uploadedAt) {
-                              metaParts.push(`Uploaded ${uploadedAt}`)
-                            }
-                            const metaText = metaParts.join(" • ")
-                            return (
-                              <li key={document.id} className="supporting-documents__item">
-                                <a
-                                  className="supporting-documents__link"
-                                  href={document.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                >
-                                  {document.title}
-                                </a>
-                                {metaText ? <span className="supporting-documents__meta">{metaText}</span> : null}
-                              </li>
-                            )
-                          })}
-                        </ul>
-                      </div>
-                    ) : null}
                   </div>
                 </Form>
               </CollapsibleCard>
@@ -3442,9 +3334,8 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                     "Existing projects open in a read-only summary view. Select Edit on a pane when you want the Copilot and form controls."
                 }}
               />
-            )}
-
-            {locationFieldDetail ? (
+            )
+  const locationStepContent = locationFieldDetail ? (
               isPaneEditing("location") ? (
                 <LocationSection
                   key={locationSectionKey}
@@ -3471,7 +3362,7 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                   className="location-section"
                   title="Location and Geospatial Data"
                   description="Review the saved location narrative, geometry, and geospatial screening outputs."
-                  defaultExpanded={lastEditedPane === "location"}
+                  defaultExpanded
                   actions={renderPaneAction("location")}
                   status={
                     locationEstablished
@@ -3486,29 +3377,11 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                       "Saved location text, geometry, and screening results appear here until you choose to edit them."
                   }}
                 >
-                  <div className="portal-static-panel">
-                    <div className="portal-static-panel__section">
-                      <h3>Location Description</h3>
-                      <p>{formData.location_text?.trim() || "Not provided."}</p>
-                    </div>
-                    <div className="portal-static-panel__section">
-                      <h3>Geometry</h3>
-                      <p>{hasGeometry ? "Project geometry is attached." : "No project geometry attached yet."}</p>
-                      {projectGisUpload.uploadedFile?.fileName ? (
-                        <p className="portal-static-panel__meta">
-                          Uploaded file: {projectGisUpload.uploadedFile.fileName}
-                        </p>
-                      ) : null}
-                    </div>
-                    <div className="portal-static-panel__section portal-static-panel__section--full">
-                      <GeospatialResultsPanel geospatialResults={geospatialResults} />
-                    </div>
-                  </div>
+                  {locationSummary}
                 </CollapsibleCard>
               )
-            ) : null}
-
-            {isPaneEditing("checklist") ? (
+            ) : null
+  const checklistStepContent = isPaneEditing("checklist") ? (
               <PermittingChecklistSection
                 title="Permitting Checklist"
                 defaultExpanded
@@ -3527,7 +3400,7 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                 className="checklist-panel"
                 title="Permitting Checklist"
                 description="Review the permits and authorizations currently associated with this project."
-                defaultExpanded={lastEditedPane === "checklist"}
+                defaultExpanded
                 actions={renderPaneAction("checklist")}
                 status={
                   permittingChecklistCreated
@@ -3545,34 +3418,10 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                     "Checklist items and integration links stay visible here until you choose to edit the list."
                 }}
               >
-                <div className="portal-static-panel">
-                  {!permitChecklistItems.length ? (
-                    <p>No checklist items yet.</p>
-                  ) : (
-                    <ul className="portal-static-list">
-                      {permitChecklistItems.map((item) => (
-                        <li key={item.id} className="portal-static-list__item">
-                          <div>
-                            <p className="portal-static-list__title">{item.label}</p>
-                            <p className="portal-static-list__meta">
-                              {item.completed ? "Marked complete" : "Not complete"}
-                              {item.notes ? ` • ${item.notes}` : ""}
-                            </p>
-                          </div>
-                          {item.link ? (
-                            <Link className="checklist-panel__link" to={item.link.href}>
-                              {item.link.label}
-                            </Link>
-                          ) : null}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                {checklistSummary}
               </CollapsibleCard>
-            )}
-
-            {isPaneEditing("environment") ? (
+            )
+  const environmentStepContent = isPaneEditing("environment") ? (
               <NepaReviewSection
                 title="Environmental Review"
                 defaultExpanded
@@ -3599,7 +3448,7 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                 className="form-panel"
                 title="Environmental Review"
                 description="Review the environmental review information currently saved for this project."
-                defaultExpanded={lastEditedPane === "environment"}
+                defaultExpanded
                 actions={renderPaneAction("environment")}
                 status={nepaStatus}
                 ariaLabel="Environmental review"
@@ -3610,23 +3459,416 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                     "Environmental review information is read-only by default for existing projects and becomes editable when you open that pane."
                 }}
               >
-                <div className="portal-static-panel">
-                  <div className="portal-static-panel__section">
-                    <h3>{nepaFieldConfigs.nepa_categorical_exclusion_code?.title ?? "Categorical Exclusion"}</h3>
-                    <p>{formData.nepa_categorical_exclusion_code?.trim() || "Not provided."}</p>
+                {environmentSummary}
+              </CollapsibleCard>
+            )
+  const uploadDocumentButton = (
+                      <button
+                        type="button"
+                        className="usa-button usa-button--outline secondary"
+                        onClick={handleOpenDocumentModal}
+                        disabled={!canUploadDocument}
+                        title={
+                          !canUploadDocument
+                            ? "Save the project data before uploading documents."
+                            : undefined
+                        }
+                      >
+                        Upload supporting document
+                      </button>
+  )
+  const supportingDocumentsList = (
+<>
+                    {supportingDocuments.length > 0 ? (
+                      <div className="supporting-documents" aria-live="polite">
+                        <p className="supporting-documents__heading">Uploaded documents</p>
+                        <ul className="supporting-documents__list">
+                          {supportingDocuments.map((document) => {
+                            const uploadedAt = formatDocumentTimestamp(document.uploadedAt)
+                            const fileSizeLabel = formatFileSize(document.fileSize)
+                            const metaParts: string[] = []
+                            if (document.fileName) {
+                              metaParts.push(document.fileName)
+                            }
+                            if (fileSizeLabel) {
+                              metaParts.push(fileSizeLabel)
+                            }
+                            if (uploadedAt) {
+                              metaParts.push(`Uploaded ${uploadedAt}`)
+                            }
+                            const metaText = metaParts.join(" • ")
+                            return (
+                              <li key={document.id} className="supporting-documents__item">
+                                <a
+                                  className="supporting-documents__link"
+                                  href={document.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  {document.title}
+                                </a>
+                                {metaText ? <span className="supporting-documents__meta">{metaText}</span> : null}
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      </div>
+                    ) : null}
+</>
+  )
+
+  const stepGroups: StepNavGroup[] = [
+    {
+      id: "setup",
+      title: "PROJECT SETUP",
+      steps: [
+        { id: "overview", label: "Project Overview", done: coreProjectDataComplete },
+        {
+          id: "details",
+          label: "Project Details",
+          done: coreProjectDataComplete,
+          missing: hasAttemptedSubmit && !coreProjectDataComplete
+        },
+        { id: "location", label: "Location and Screening", done: locationEstablished },
+        { id: "documents", label: "Documents", done: supportingDocuments.length > 0 }
+      ]
+    },
+    {
+      id: "permits",
+      title: "PERMITS AND REVIEWS",
+      steps: [
+        { id: "checklist", label: "Permitting Checklist", done: permittingChecklistCreated },
+        { id: "environment", label: "Environmental Review", done: environmentalReviewComplete }
+      ]
+    },
+    {
+      id: "submit",
+      title: "SUBMIT",
+      steps: [{ id: "review", label: "Review and Submit", done: decisionSubmitState.status === "success" && decisionSubmitState.action === "submit" }]
+    }
+  ]
+  const allSteps = stepGroups.flatMap((group) => group.steps)
+  const requestedStep = searchParams.get("step")
+  const activeStep =
+    requestedStep && allSteps.some((step) => step.id === requestedStep)
+      ? requestedStep
+      : isNewProject
+        ? "details"
+        : "overview"
+  const activeStepIndex = allSteps.findIndex((step) => step.id === activeStep)
+  const previousStep = activeStepIndex > 0 ? allSteps[activeStepIndex - 1] : undefined
+  const nextStep = activeStepIndex < allSteps.length - 1 ? allSteps[activeStepIndex + 1] : undefined
+  const currentStepLabel = allSteps[activeStepIndex]?.label ?? "Project Overview"
+  const goToStep = (stepId: string) => {
+    const nextParams = new URLSearchParams(searchParams)
+    nextParams.set("step", stepId)
+    setSearchParams(nextParams)
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0 })
+    }
+  }
+  const incompleteSteps = allSteps.filter(
+    (step) => step.id !== "overview" && step.id !== "review" && step.id !== "documents" && !step.done
+  )
+  const linkedWorkflowItems = permitChecklistItems.filter((item) => Boolean(item.link))
+  const handleReviewSubmit = () => {
+    setHasAttemptedSubmit(true)
+    if (!coreProjectDataComplete) {
+      return
+    }
+    void handleSubmitPreScreeningData()
+  }
+
+  return (
+    <CopilotSidebar
+      instructions={instructions}
+      suggestions={conversationStarters}
+      defaultOpen={isNewProject}
+      clickOutsideToClose={false}
+      labels={{ title: "Permitting Copilot" }}
+      RenderSuggestionsList={ConversationStartersList}
+    >
+      <CopilotOpenSync requestKey={copilotOpenRequest} />
+      <main className="app app--case">
+        <div className="project-bar" role="region" aria-label="Current project">
+          <div className="project-bar__inner">
+            <p className="project-bar__eyebrow">{isNewProject && !formData.id ? "New project" : "Project"}</p>
+            <h1 className="project-bar__title">{formData.title?.trim() || "Untitled project"}</h1>
+            {formData.id ? <p className="project-bar__meta">Project ID {formData.id}</p> : null}
+          </div>
+        </div>
+        <div className="app__inner">
+          {projectLoadState.status === "loading" ? (
+            <div className="usa-alert usa-alert--info usa-alert--slim" role="status" aria-live="polite">
+              <div className="usa-alert__body">
+                <p className="usa-alert__text">Loading project data…</p>
+              </div>
+            </div>
+          ) : null}
+
+          {projectLoadState.status === "error" ? (
+            <div className="usa-alert usa-alert--error" role="alert">
+              <div className="usa-alert__body">
+                <h3 className="usa-alert__heading">Unable to load project data.</h3>
+                <p className="usa-alert__text">{projectLoadState.message ?? "Please try again."}</p>
+              </div>
+            </div>
+          ) : null}
+
+          {showRuntimeWarning ? (
+            <div className="usa-alert usa-alert--warning usa-alert--slim" role="alert">
+              <div className="usa-alert__body">
+                <h3 className="usa-alert__heading">Copilot runtime URL not configured.</h3>
+                <p className="usa-alert__text">
+                  Set <code>VITE_COPILOTKIT_RUNTIME_URL</code> in <code>.env</code>. The form will continue to work
+                  without live Copilot responses.
+                </p>
+              </div>
+            </div>
+          ) : null}
+
+          <div className="portal-actionbar" role="region" aria-label="Project save and submit actions">
+            <div className="portal-actionbar__status" aria-live="polite">
+              {isSaving ? (
+                <span className="portal-actionbar__saving">Saving…</span>
+              ) : saveError ? (
+                <span className="portal-actionbar__error" role="alert">
+                  {saveError}
+                </span>
+              ) : lastSaved ? (
+                <span className="portal-actionbar__saved">All changes saved · {lastSaved}</span>
+              ) : (
+                <span className="portal-actionbar__unsaved">
+                  Changes save automatically once the project has a title.
+                </span>
+              )}
+              {decisionSubmitState.status !== "idle" && decisionSubmitState.message ? (
+                <span
+                  className={`portal-actionbar__prescreening${
+                    decisionSubmitState.status === "error" ? " portal-actionbar__error" : ""
+                  }`}
+                  role={decisionSubmitState.status === "error" ? "alert" : undefined}
+                >
+                  {decisionSubmitState.message}
+                </span>
+              ) : null}
+            </div>
+            <div className="portal-actionbar__buttons">
+              <button
+                type="button"
+                className="usa-button usa-button--outline secondary"
+                onClick={handleSaveNow}
+                disabled={isSaving}
+              >
+                {isSaving ? "Saving…" : "Save project data"}
+              </button>
+            </div>
+          </div>
+
+
+          <div className="case-layout">
+            <StepSideNav groups={stepGroups} activeStepId={activeStep} onSelect={goToStep} />
+            <section className="case-layout__content" aria-labelledby="portal-step-heading">
+              <h2 id="portal-step-heading" className="visually-hidden">
+                {currentStepLabel}
+              </h2>
+              {activeStep === "overview" ? (
+                <div className="step-card">
+                  <div className="step-card__header">
+                    <div>
+                      <h2 className="step-card__title">Project Overview</h2>
+                      <p className="step-card__intro">
+                        Work through each step on the left, in any order. Save as you go; changes also save automatically
+                        once the project has a title. The Permitting Copilot can fill in fields for you from a plain
+                        description of your project.
+                      </p>
+                    </div>
+                    <div className="step-card__actions">
+                      <button type="button" className="usa-button secondary" onClick={() => startPortalTour()}>
+                        Take a Tour
+                      </button>
+                      <button type="button" className="usa-button usa-button--outline secondary" onClick={handleReset}>
+                        Reset Form
+                      </button>
+                    </div>
                   </div>
-                  <div className="portal-static-panel__section">
-                    <h3>{nepaFieldConfigs.nepa_conformance_conditions?.title ?? "Conditions for Conformance"}</h3>
-                    <p>{formData.nepa_conformance_conditions?.trim() || "Not provided."}</p>
+                  <PortalProgressIndicator
+            progress={portalProgress}
+            coreProjectDataStarted={coreProjectDataStarted}
+            coreProjectDataComplete={coreProjectDataComplete}
+            locationEstablished={locationEstablished}
+            permittingChecklistCreated={permittingChecklistCreated}
+            environmentalReviewComplete={environmentalReviewComplete}
+          />
+
+                  <h3 className="step-card__subheading">Your steps</h3>
+                  <ul className="case-steps">
+                    {stepGroups.flatMap((group) => group.steps).filter((step) => step.id !== "overview").map((step) => (
+                      <li key={step.id} className="case-steps__item">
+                        <button type="button" className="link-button case-steps__link" onClick={() => goToStep(step.id)}>
+                          {step.label}
+                        </button>
+                        <span className={`case-steps__state${step.done ? " case-steps__state--done" : ""}`}>
+                          {step.done ? "Complete" : "Not complete"}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <h3 className="step-card__subheading">Applications and reviews</h3>
+                  {linkedWorkflowItems.length ? (
+                    <ul className="case-steps">
+                      {linkedWorkflowItems.map((item) => (
+                        <li key={item.id} className="case-steps__item">
+                          <span>{item.label}</span>
+                          {item.link ? (
+                            <Link className="case-steps__link" to={item.link.href}>
+                              {item.link.label}
+                            </Link>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="step-card__hint">
+                      When your permitting checklist includes a permit or review that HelpPermitMe can start, it appears
+                      here with a link to begin it.
+                    </p>
+                  )}
+                </div>
+              ) : null}
+              {activeStep === "details" ? coreStepContent : null}
+              {activeStep === "location" ? locationStepContent : null}
+              {activeStep === "documents" ? (
+                <div className="step-card">
+                  <h2 className="step-card__title">Documents</h2>
+                  <p className="step-card__intro">
+                    Add supporting documents (PDF, DOCX, JPG or PNG) and create a PDF report of the project. Save the
+                    project first; documents are attached to the saved project.
+                  </p>
+                  <div className="step-card__actions step-card__actions--start">
+                    {uploadDocumentButton}
+                    <button
+                      type="button"
+                      className="usa-button usa-button--outline secondary"
+                      onClick={handleGenerateProjectReport}
+                      disabled={!canGenerateReport || isGeneratingReport}
+                    >
+                      {isGeneratingReport ? "Generating…" : "Generate PDF Report"}
+                    </button>
+                    {projectReport ? (
+                      <a className="usa-button usa-button--outline secondary" href={projectReport.url} target="_blank" rel="noopener noreferrer">
+                        View Latest PDF Report
+                      </a>
+                    ) : null}
                   </div>
-                  <div className="portal-static-panel__section portal-static-panel__section--full">
-                    <h3>{nepaFieldConfigs.nepa_extraordinary_circumstances?.title ?? "Environmental Narrative"}</h3>
-                    <p>{formData.nepa_extraordinary_circumstances?.trim() || "Not provided."}</p>
+                  {!canGenerateReport ? (
+                    <p className="step-card__hint">Save the project data to add documents and create a report.</p>
+                  ) : null}
+                  <div aria-live="polite">
+                    {documentUploadStatus ? (
+                      <p className={`status${documentUploadStatus.type === "error" ? " status--error" : ""}`}>
+                        {documentUploadStatus.message}
+                      </p>
+                    ) : null}
+                    {reportError ? <p className="status status--error">{reportError}</p> : null}
+                    {projectReport?.generatedAt ? (
+                      <p className="step-card__hint">
+                        Report generated {formattedReportTimestamp ?? projectReport.generatedAt}
+                      </p>
+                    ) : null}
+                  </div>
+                  {supportingDocuments.length ? (
+                    supportingDocumentsList
+                  ) : (
+                    <p className="step-card__hint">No documents added yet.</p>
+                  )}
+                </div>
+              ) : null}
+              {activeStep === "checklist" ? checklistStepContent : null}
+              {activeStep === "environment" ? environmentStepContent : null}
+              {activeStep === "review" ? (
+                <div className="step-card">
+                  <h2 className="step-card__title">Review and Submit</h2>
+                  <p className="step-card__intro">
+                    Check each section, then submit your project for pre-screening. Only the required project details
+                    must be complete; other gaps are flagged but do not stop you.
+                  </p>
+                  <ReviewAccordion
+                    sections={[
+                      {
+                        id: "details",
+                        title: "Project Details",
+                        missing: hasAttemptedSubmit && !coreProjectDataComplete,
+                        content: <CoreReviewSummary data={formData} />
+                      },
+                      { id: "location", title: "Location and Screening", content: locationSummary },
+                      {
+                        id: "documents",
+                        title: "Documents",
+                        content: supportingDocuments.length ? supportingDocumentsList : <p>No documents added.</p>
+                      },
+                      { id: "checklist", title: "Permitting Checklist", content: checklistSummary },
+                      { id: "environment", title: "Environmental Review", content: environmentSummary }
+                    ]}
+                  />
+                  {incompleteSteps.length ? (
+                    <div className="pic-alert pic-alert--warning" role="status">
+                      <p className="pic-alert__heading">Not yet complete</p>
+                      <ul className="pic-alert__list">
+                        {incompleteSteps.map((step) => (
+                          <li key={step.id}>
+                            <button type="button" className="link-button" onClick={() => goToStep(step.id)}>
+                              {step.label}
+                            </button>
+                            {step.id === "details" ? " (required before you can submit)" : ""}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                  {hasAttemptedSubmit && !coreProjectDataComplete ? (
+                    <p className="pic-field-error" role="alert">
+                      Complete the required project details before submitting.
+                    </p>
+                  ) : null}
+                  {decisionSubmitState.status !== "idle" && decisionSubmitState.message ? (
+                    <p
+                      className={`status${decisionSubmitState.status === "error" ? " status--error" : ""}`}
+                      role={decisionSubmitState.status === "error" ? "alert" : "status"}
+                    >
+                      {decisionSubmitState.message}
+                    </p>
+                  ) : null}
+                  <div className="step-card__actions step-card__actions--start">
+              <button
+                type="button"
+                className="usa-button primary"
+                onClick={handleReviewSubmit}
+                disabled={decisionSubmitState.status === "saving" || isSaving}
+              >
+                {decisionSubmitState.status === "saving" && decisionSubmitState.action === "submit"
+                  ? "Submitting…"
+                  : "Submit Pre-Screening"}
+              </button>
                   </div>
                 </div>
-              </CollapsibleCard>
-            )}
-          </section>
+              ) : null}
+              <div className="step-pager">
+                {previousStep ? (
+                  <button type="button" className="usa-button usa-button--outline secondary" onClick={() => goToStep(previousStep.id)}>
+                    Previous: {previousStep.label}
+                  </button>
+                ) : (
+                  <span />
+                )}
+                {nextStep ? (
+                  <button type="button" className="usa-button" onClick={() => goToStep(nextStep.id)}>
+                    Next: {nextStep.label}
+                  </button>
+                ) : null}
+              </div>
+            </section>
+          </div>
         </div>
       </main>
       <DocumentUploadModal

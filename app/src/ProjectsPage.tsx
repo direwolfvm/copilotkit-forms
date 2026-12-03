@@ -453,9 +453,14 @@ export function ProjectsPage() {
 
   return (
     <div className="projects-page usa-prose">
-      <header className="projects-page__header">
-        <h1>Projects</h1>
-        <p>Browse saved projects and their pre-screening milestones.</p>
+      <header className="projects-page__header projects-page__header--dashboard">
+        <div>
+          <h1>My Projects</h1>
+          <p>Your saved projects, where each one stands, and the applications and reviews started from it.</p>
+        </div>
+        <Link to="/portal/new" className="usa-button projects-page__new">
+          Start a New Project
+        </Link>
       </header>
 
       {status === "loading" ? (
@@ -471,7 +476,7 @@ export function ProjectsPage() {
       ) : null}
 
       {status === "idle" && !hasProjects ? (
-        <p className="projects-page__empty">No projects found. Create a new one from the portal.</p>
+        <p className="projects-page__empty">You have no saved projects yet. Select Start a New Project to begin.</p>
       ) : null}
 
       {hasProjects ? (

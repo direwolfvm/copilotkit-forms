@@ -20,6 +20,7 @@ import {
 } from "./schema/projectSchema"
 import { loadProjectPortalState } from "./utils/projectPersistence"
 import { ProjectPersistenceError, type ProcessInformation } from "./utils/projectPersistence"
+import { HandoffNote } from "./components/HandoffNote"
 
 
 type ProcessInformationState =
@@ -385,11 +386,16 @@ export default function ComplexReviewStartPage() {
       <div className="app__inner">
         <header className="permit-start-page__header">
           <p className="permit-start-page__eyebrow">Complex Review</p>
-          <h1>Start this environmental review.</h1>
+          <h1>Start This Environmental Review</h1>
           <p>
             Use this checklist item to kick off the Review Works workflow. Review the process
             model and decision elements below before advancing the application.
           </p>
+          <HandoffNote
+            sends="Your project information and a new environmental review process for it."
+            nextOwner="Review Works, the agency's demonstration system for complex environmental reviews."
+            youDo="Sign in with your Review Works demo account and submit. You can come back to this page to see the review's current status."
+          />
         </header>
         <section className="permit-start-page__content">
           <section className="permit-start-page__panel">
