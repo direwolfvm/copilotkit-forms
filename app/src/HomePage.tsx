@@ -1,6 +1,6 @@
 import introJs from "intro.js"
 import "intro.js/introjs.css"
-import { useCallback, useEffect } from "react"
+import { useCallback } from "react"
 import { Link } from "react-router-dom"
 
 import { ArcgisSketchMap } from "./components/ArcgisSketchMap"
@@ -127,21 +127,8 @@ export default function HomePage() {
     return intro
   }, [])
 
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return
-    }
-
-    if (localStorage.getItem(TOUR_STORAGE_KEY) === "true") {
-      return
-    }
-
-    const intro = startTour()
-
-    return () => {
-      intro?.exit()
-    }
-  }, [startTour])
+  // The tour starts only from the "Take a tour" button; it no longer opens on first visit
+  // (PIC Design System: guidance is available on request and never interrupts the task).
 
   return (
     <div className="home">

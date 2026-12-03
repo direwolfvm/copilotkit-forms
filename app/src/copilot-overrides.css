@@ -58,7 +58,7 @@
 .copilotKitSidebar .copilotKitWindow {
   background: color-mix(in srgb, var(--surface) 97%, var(--accent) 3%);
   border: 1px solid color-mix(in srgb, var(--border) 85%, var(--accent) 15%);
-  border-radius: 28px;
+  border-radius: var(--ui-radius-surface, 28px);
   box-shadow: var(--shadow);
   overflow: hidden;
   backdrop-filter: blur(10px);
@@ -81,7 +81,7 @@
 }
 
 .copilotKitSidebar .copilotKitHeader button {
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--accent) 55%, white 45%);
   background: linear-gradient(140deg, var(--accent) 0%, var(--accent-dark) 100%);
   color: var(--accent-contrast);
@@ -112,7 +112,7 @@
 }
 
 .copilotKitSidebar .copilotKitMessage {
-  border-radius: 18px;
+  border-radius: var(--ui-radius-surface, 18px);
   padding: 1rem 1.2rem;
   font-size: 0.95rem;
   line-height: 1.55;
@@ -150,7 +150,7 @@
 .copilotKitSidebar .copilotKitMessagesFooter {
   background: color-mix(in srgb, var(--surface) 97%, var(--accent) 3%);
   border: 1px solid color-mix(in srgb, var(--border) 82%, var(--accent) 18%);
-  border-radius: 18px;
+  border-radius: var(--ui-radius-surface, 18px);
   box-shadow: var(--copilot-kit-shadow-sm);
   padding: 1rem 1.2rem;
   color: color-mix(in srgb, var(--color-text-muted) 75%, var(--color-text) 25%);
@@ -178,7 +178,7 @@
 }
 
 .copilotKitSidebar .copilotKitMessages footer .suggestions .suggestion {
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill, 999px);
   padding: 0.55rem 1.05rem;
   font-size: 0.9rem;
   background: color-mix(in srgb, var(--surface) 94%, var(--accent) 6%);
@@ -197,7 +197,7 @@
 }
 
 .copilotKitSidebar .copilotKitInput {
-  border-radius: 18px;
+  border-radius: var(--ui-radius-surface, 18px);
   border: 1px solid var(--border);
   background: var(--surface);
   box-shadow: inset 0 1px 0 var(--alpha-white-60);
@@ -205,7 +205,7 @@
 }
 
 .copilotKitSidebar .copilotKitInput > textarea {
-  border-radius: 14px;
+  border-radius: var(--ui-radius-surface, 14px);
   min-height: 120px !important;
   border: 1px solid color-mix(in srgb, var(--border) 80%, var(--accent) 20%);
   background: color-mix(in srgb, var(--surface) 98%, var(--accent) 2%);
@@ -221,7 +221,7 @@
 }
 
 .copilotKitSidebar .copilotKitButton {
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--accent) 55%, white 45%);
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
   color: var(--accent-contrast);
@@ -246,7 +246,7 @@
 
 @media (max-width: 639px) {
   .copilotKitSidebar .copilotKitWindow {
-    border-radius: 22px;
+    border-radius: var(--ui-radius-surface, 22px);
   }
 
   .copilotKitSidebar .copilotKitMessagesContainer {

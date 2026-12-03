@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import type { ChangeEvent, FormEvent, ReactNode } from "react"
 import { useSearchParams } from "react-router-dom"
 import Form from "@rjsf/core"
@@ -32,6 +32,7 @@ import {
 import { loadProjectPortalState } from "./utils/projectPersistence"
 import { ProjectPersistenceError, type ProcessInformation } from "./utils/projectPersistence"
 import type { GeospatialResultsState } from "./types/geospatial"
+import { useDialogFocus } from "./hooks/useDialogFocus"
 
 const ROW_AUTHORIZATION_SF299_TITLE = `${ROW_AUTHORIZATION_LABEL} (SF-299)`
 
@@ -979,6 +980,8 @@ function PermitflowSf299FormModal({
   onSave,
   onSubmit
 }: PermitflowSf299FormModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(dialogRef, true)
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -1031,6 +1034,7 @@ function PermitflowSf299FormModal({
     <div className="process-info-modal__backdrop" role="presentation" onClick={onDismiss}>
       <div
         className="process-info-modal permit-start-page__custom-form-modal"
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="permitflow-custom-form-modal-title"

@@ -1,4 +1,6 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
+
+import { useDialogFocus } from "../hooks/useDialogFocus"
 
 import {
   deletePortalProject,
@@ -159,10 +161,14 @@ export function DeleteProjectModal({
     setPhase(failed ? "failed" : "done")
   }
 
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(dialogRef, true, phase === "running" ? undefined : onDismiss)
+
   return (
     <div className="process-info-modal__backdrop" role="presentation" onClick={phase === "running" ? undefined : onDismiss}>
       <div
         className="process-info-modal delete-project-modal"
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="delete-project-modal-title"

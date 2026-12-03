@@ -1,7 +1,7 @@
 .analytics-card {
   background: color-mix(in srgb, var(--surface) 95%, var(--surface-muted) 5%);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: var(--ui-radius-surface, 24px);
   padding: 1.75rem 2rem;
   box-shadow: var(--shadow-subtle);
 }
@@ -105,7 +105,7 @@
 .analytics-tooltip {
   background: color-mix(in srgb, var(--surface) 92%, var(--surface-muted) 8%);
   border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
-  border-radius: 16px;
+  border-radius: var(--ui-radius-surface, 16px);
   padding: 0.85rem 1rem;
   box-shadow: var(--shadow-subtle);
   color: var(--color-text);

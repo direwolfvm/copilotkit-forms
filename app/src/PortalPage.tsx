@@ -4,6 +4,8 @@ import type { ChangeEvent, FormEvent, ReactNode } from "react"
 import Form from "@rjsf/core"
 import type { IChangeEvent } from "@rjsf/core"
 import validator from "@rjsf/validator-ajv8"
+import { transformProjectFormErrors } from "./utils/formErrors"
+import { PicFieldTemplate } from "./components/PicFieldTemplate"
 import introJs from "intro.js"
 import "intro.js/introjs.css"
 import {
@@ -79,6 +81,7 @@ import { majorPermits } from "./utils/majorPermits"
 import type { GeometrySource, ProjectGisUpload, UploadedGisFile } from "./types/gis"
 import { createProjectReportPdf } from "./utils/projectReportPdf"
 import { isAutoPopulatedChecklistItem } from "./utils/projectStatus"
+import { useDialogFocus } from "./hooks/useDialogFocus"
 
 const CUSTOM_ADK_PROXY_URL = "/api/custom-adk/agent"
 const MAJOR_PERMIT_SUMMARIES = majorPermits.map(
@@ -705,6 +708,8 @@ interface DocumentUploadModalProps {
 }
 
 function DocumentUploadModal({ isOpen, onDismiss, onSubmit }: DocumentUploadModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(dialogRef, isOpen)
   const titleInputRef = useRef<HTMLInputElement | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const [title, setTitle] = useState("")
@@ -840,6 +845,7 @@ function DocumentUploadModal({ isOpen, onDismiss, onSubmit }: DocumentUploadModa
     <div className="document-upload-modal__backdrop" role="presentation" onClick={onDismiss}>
       <div
         className="document-upload-modal"
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="document-upload-modal-title"
@@ -1005,6 +1011,8 @@ function ProcessInformationModal({
   onDismiss,
   onRetry
 }: ProcessInformationModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(dialogRef, isOpen)
   useEffect(() => {
     if (!isOpen) {
       return
@@ -1077,6 +1085,7 @@ function ProcessInformationModal({
     <div className="process-info-modal__backdrop" role="presentation" onClick={onDismiss}>
       <div
         className="process-info-modal"
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="process-info-modal-title"
@@ -1103,6 +1112,8 @@ function ProcessInformationModal({
 }
 
 function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotProps) {
+  // Required-field messages appear only after the person tries to save (PIC Design System rule).
+  const [hasAttemptedSave, setHasAttemptedSave] = useState(false)
   const { projectId } = useParams<{ projectId?: string }>()
   const isMountedRef = useRef(true)
   const [formData, setFormData] = useState<ProjectFormData>(() => {
@@ -1267,21 +1278,8 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
     return intro
   }, [])
 
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return
-    }
-
-    if (localStorage.getItem(PORTAL_TOUR_STORAGE_KEY) === "true") {
-      return
-    }
-
-    const intro = startPortalTour()
-
-    return () => {
-      intro?.exit()
-    }
-  }, [startPortalTour])
+  // The tour starts only from the "Take a tour" button; it no longer opens on first visit
+  // (PIC Design System: guidance is available on request and never interrupts the task).
 
   useEffect(() => {
     isMountedRef.current = true
@@ -3273,7 +3271,12 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                   formData={formData}
                   onChange={handleChange}
                   onSubmit={handleSubmit}
-                  liveValidate
+                  onError={() => setHasAttemptedSave(true)}
+                  liveValidate={hasAttemptedSave}
+                  showErrorList={false}
+                  noHtml5Validate
+                  transformErrors={transformProjectFormErrors}
+                  templates={{ FieldTemplate: PicFieldTemplate }}
                 >
                   <div className="form-panel__actions">
                     {documentUploadStatus ? (

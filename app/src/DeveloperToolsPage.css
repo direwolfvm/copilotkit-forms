@@ -6,7 +6,7 @@
   max-width: 1100px;
   width: min(1100px, calc(100% - 4rem));
   background: color-mix(in srgb, var(--surface) 96%, var(--surface-muted) 4%);
-  border-radius: 28px;
+  border-radius: var(--ui-radius-surface, 28px);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   color: var(--color-text);
@@ -43,7 +43,7 @@
 .developer-tools__callout {
   margin: 2rem 3.25rem 0;
   padding: 1.5rem 1.75rem;
-  border-radius: 18px;
+  border-radius: var(--ui-radius-surface, 18px);
   border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
   background: color-mix(in srgb, var(--accent) 8%, var(--surface) 92%);
   box-shadow: var(--shadow-subtle);
@@ -89,7 +89,7 @@
 
 .swagger-panel {
   padding: 1.85rem 2rem;
-  border-radius: 20px;
+  border-radius: var(--ui-radius-surface, 20px);
   border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
   background: color-mix(in srgb, var(--surface) 95%, var(--surface-muted) 5%);
   box-shadow: var(--shadow-subtle);
@@ -109,7 +109,7 @@
   justify-content: center;
   min-width: 3.5rem;
   padding: 0.35rem 0.85rem;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill, 999px);
   font-weight: 700;
   font-size: 0.9rem;
   letter-spacing: 0.05em;
@@ -186,7 +186,7 @@
   font-family: var(--font-mono, "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
   background: color-mix(in srgb, var(--surface-muted) 65%, var(--surface) 35%);
   padding: 0.15rem 0.4rem;
-  border-radius: 6px;
+  border-radius: var(--ui-radius-control, 6px);
   color: color-mix(in srgb, var(--color-heading) 85%, var(--color-text) 15%);
   overflow-wrap: anywhere;
 }
@@ -204,7 +204,7 @@
 .swagger-panel__block pre {
   margin: 0;
   padding: 1rem;
-  border-radius: 12px;
+  border-radius: var(--ui-radius-surface, 12px);
   background: color-mix(in srgb, var(--code-surface) 90%, var(--surface) 10%);
   color: var(--code-foreground);
   overflow-x: auto;
