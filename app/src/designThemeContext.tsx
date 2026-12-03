@@ -1,19 +1,21 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react"
 
-export type DesignTheme = "new" | "old" | "gold-marble"
+export type DesignTheme = "pic" | "new" | "old" | "gold-marble"
 
 type DesignThemeContextValue = {
   designTheme: DesignTheme
   setDesignTheme: (theme: DesignTheme) => void
 }
 
-const STORAGE_KEY = "design-theme"
+// A new key so the PIC Design System theme becomes the default for everyone once;
+// choices made in Settings after that are remembered.
+const STORAGE_KEY = "design-theme-v2"
 const DATA_ATTRIBUTE = "data-design-theme"
 
 function getStoredDesignTheme(): DesignTheme {
   if (typeof window === "undefined") {
-    return "old"
+    return "pic"
   }
 
   const storedValue = window.localStorage.getItem(STORAGE_KEY)
@@ -25,7 +27,11 @@ function getStoredDesignTheme(): DesignTheme {
     return "gold-marble"
   }
 
-  return "old"
+  if (storedValue === "old") {
+    return "old"
+  }
+
+  return "pic"
 }
 
 function applyDesignTheme(theme: DesignTheme) {

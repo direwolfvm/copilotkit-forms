@@ -63,5 +63,8 @@
   },
   "copilotkit": {
     "runtime": "1.79.1"
+  },
+  "overrides": {
+    "tar": "^8.1.2"
   }
 }

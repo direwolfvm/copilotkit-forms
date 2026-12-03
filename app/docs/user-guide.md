@@ -6,19 +6,26 @@ operator.
 
 ## Start with a project
 
-Open **Portal → New project** (`/portal/new`). The portal organizes intake into four editable areas:
+Open **Portal → New project** (`/portal/new`). Each project has a dark project bar with its title and ID,
+and a side navigation of steps you can move between in any order (the current step is in the address as
+`?step=`):
 
-1. **Core Project Data** — title, description, agencies, sponsor, funding, and contact information.
-2. **Location and Geospatial Data** — location narrative, coordinates, and a point, line, or polygon.
-3. **Permitting Checklist** — candidate permits, approvals, consultations, notes, and completion
-   state.
-4. **NEPA Review** — categorical-exclusion and environmental-review notes.
+- **Project Setup:** Project Overview (status, your steps, and links to start applications and reviews),
+  Project Details (title, description, agencies, sponsor, funding, contact), Location and Screening
+  (location narrative, map shape and geospatial screening), and Documents (supporting files and the PDF
+  report).
+- **Permits and Reviews:** Permitting Checklist and Environmental Review.
+- **Submit:** Review and Submit shows every section, lists what is not yet complete, and submits
+  pre-screening. Only the required project details block submission.
+
+A tick in the navigation marks a complete step. Required-field messages appear only after you try to save
+or submit.
 
 The Copilot can map a conversational project description into structured fields, add or update
 checklist items, reset the draft, and ask the integrated NEPA specialist questions using current
 project, checklist, and geospatial context. Review every suggested change before relying on it.
 
-The first visit offers a guided tour. Use **Take a tour** to replay it.
+Use **Take a tour** for a guided tour of the portal. It does not start on its own.
 
 ### Save and submit pre-screening
 
@@ -26,7 +33,7 @@ The portal auto-saves changed projects after a short delay and also provides **S
 The first successful save assigns an eight-digit project identifier. A saved snapshot is required
 before pre-screening can be submitted.
 
-**Submit pre-screening** evaluates and stores the project, geospatial screening, checklist, and NEPA
+**Submit Pre-Screening** (on Review and Submit) evaluates and stores the project, geospatial screening, checklist, and NEPA
 decision data. A submission can be updated later by returning to `/portal/:projectId`.
 
 ### Add a project footprint
@@ -46,7 +53,7 @@ agency and retain the authoritative source response when required.
 
 ### Reports and supporting documents
 
-After saving a project, generate a PDF project report or upload supporting documents. Portal uploads
+After saving a project, use the Documents step to generate a PDF project report or upload supporting documents. Portal uploads
 accept PDF, DOCX, JPG/JPEG, and PNG and are stored in the configured `permit-documents` bucket.
 
 ## Continue into connected workflows
@@ -100,7 +107,7 @@ This integration is prominently marked as a demo and is not a system of record.
 
 ### My Projects
 
-`/projects` shows projects as a hierarchy with pre-screening and linked external processes. Expand a
+`/projects` (My Projects) has a Start a New Project button and shows projects as a hierarchy with pre-screening and linked external processes. Expand a
 project to review statuses and navigate to its portal or workflow.
 
 The project deletion dialog always removes the portal project and related local process data. When
@@ -141,7 +148,8 @@ metrics. The analytics Copilot can interpret the currently loaded aggregates.
 
 - **Copilot runtime:** switch between the configured default runtime and the Permitting ADK proxy.
 - **Seasonal theme:** none, Christmas, Fourth of July, or unicorn.
-- **Visual theme:** Legacy, New token baseline, or Gold + Marble.
+- **Visual theme:** PIC Design System (the default, built from the Permitting Innovation Center Design
+  System's CORE USWDS tokens), Legacy, New token baseline, or Gold + Marble.
 - **Project maintenance:** an operator-oriented deletion tool for portal data.
 
 Theme choices and completed-tour flags are stored in the current browser's local storage. Runtime

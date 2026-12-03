@@ -37,6 +37,7 @@ import {
   type Section106CaseLinkage
 } from "./utils/projectPersistence"
 import type { ProjectFormData } from "./schema/projectSchema"
+import { HandoffNote } from "./components/HandoffNote"
 
 type ProcessInfoState =
   | { status: "idle" | "loading" }
@@ -505,7 +506,7 @@ export default function Section106StartPage() {
       <div className="app__inner">
         <header className="permit-start-page__header">
           <p className="permit-start-page__eyebrow">{SECTION106_REVIEW_LABEL}</p>
-          <h1>Start this review.</h1>
+          <h1>Start This Review</h1>
           <p>
             This workflow initiates an NHPA Section 106 review (36 CFR Part 800) in the{" "}
             {SECTION106_SYSTEM_LABEL}.
@@ -517,6 +518,11 @@ export default function Section106StartPage() {
               of record, and nothing submitted here initiates an actual federal review.
             </p>
           </div>
+          <HandoffNote
+            sends="Your project information, to open a demonstration Section 106 case."
+            nextOwner="The Section 106 Case Manager (Demo), where the agency works the case."
+            youDo="Check the case status and events here, and answer any information requests the agency sends. You can withdraw the case at any time."
+          />
         </header>
         <section className="permit-start-page__content">
           <section className="permit-start-page__panel">
