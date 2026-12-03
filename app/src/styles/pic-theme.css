@@ -1,0 +1,505 @@
+/*
+ * PIC Design System theme overrides.
+ *
+ * Applies only when <html data-design-theme="pic">, the default theme. Colors come from the
+ * --pic-* CORE tokens in tokens.css; sizes use USWDS units (1 unit = 8px) and radius tokens.
+ * The Legacy and Gold + Marble themes are untouched.
+ */
+
+@font-face {
+  font-family: "Public Sans Web";
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url("../../node_modules/@uswds/uswds/dist/fonts/public-sans/PublicSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Public Sans Web";
+  font-style: italic;
+  font-weight: 400;
+  font-display: fallback;
+  src: url("../../node_modules/@uswds/uswds/dist/fonts/public-sans/PublicSans-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Public Sans Web";
+  font-style: normal;
+  font-weight: 700;
+  font-display: fallback;
+  src: url("../../node_modules/@uswds/uswds/dist/fonts/public-sans/PublicSans-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Public Sans Web";
+  font-style: italic;
+  font-weight: 700;
+  font-display: fallback;
+  src: url("../../node_modules/@uswds/uswds/dist/fonts/public-sans/PublicSans-BoldItalic.woff2") format("woff2");
+}
+
+/* ---------- Base: page, type, links, focus ---------- */
+
+:root[data-design-theme="pic"] {
+  font-family: var(--ui-font-sans);
+  line-height: 1.5;
+  color: var(--pic-ink);
+}
+
+:root[data-design-theme="pic"] body {
+  background: var(--pic-gray-2);
+  color: var(--pic-ink);
+  font-family: var(--ui-font-sans);
+  font-size: 1rem;
+}
+
+:root[data-design-theme="pic"] :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--ui-font-sans);
+  color: var(--pic-ink);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[data-design-theme="pic"] h1 {
+  font-size: 1.375rem; /* page-title 22px */
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+:root[data-design-theme="pic"] h2 {
+  font-size: 1.125rem; /* card-heading 18px */
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+:root[data-design-theme="pic"] :is(h3, h4, h5, h6) {
+  font-size: 1rem; /* body-bold */
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+:root[data-design-theme="pic"] :is(button, input, select, textarea) {
+  font-family: var(--ui-font-sans);
+  font-size: 1rem;
+}
+
+:root[data-design-theme="pic"] a {
+  color: var(--pic-primary);
+  text-decoration-color: currentColor;
+}
+
+:root[data-design-theme="pic"] a:hover {
+  color: var(--pic-primary-dark);
+}
+
+:root[data-design-theme="pic"] :is(a, button, summary, [role="button"], [role="menuitem"]):focus-visible {
+  outline: 3px solid var(--pic-blue-40v);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+:root[data-design-theme="pic"] :is(input, select, textarea):focus,
+:root[data-design-theme="pic"] :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--pic-blue-40v);
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+/* ---------- Demo disclaimer banner and header (AppHeader) ---------- */
+
+:root[data-design-theme="pic"] .site-banner {
+  background: var(--pic-base-lightest);
+  color: var(--pic-ink);
+  border-bottom: 1px solid var(--pic-base-lighter);
+}
+
+:root[data-design-theme="pic"] .site-banner__message,
+:root[data-design-theme="pic"] .site-banner__message strong {
+  font-size: 0.875rem; /* helper */
+  color: var(--pic-ink);
+}
+
+:root[data-design-theme="pic"] .site-banner__icon {
+  background: var(--pic-ink);
+  color: var(--pic-white);
+}
+
+:root[data-design-theme="pic"] .site-header {
+  background: var(--pic-white);
+  border-bottom: 1px solid var(--pic-base-lighter);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+:root[data-design-theme="pic"] .site-header__title {
+  font-size: 1.5rem; /* agency-title */
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--pic-ink);
+  letter-spacing: 0;
+}
+
+:root[data-design-theme="pic"] .site-header__tagline {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--pic-yellow-20v);
+  background: var(--pic-warning-lighter);
+  color: var(--pic-ink);
+  font-size: 0.75rem; /* chip */
+  line-height: 1.35;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+:root[data-design-theme="pic"] .site-nav__link {
+  border-radius: 0;
+  background: transparent;
+  color: var(--pic-ink);
+  font-weight: 700;
+  box-shadow: none;
+  border-bottom: 4px solid transparent;
+}
+
+:root[data-design-theme="pic"] .site-nav__link:hover {
+  background: transparent;
+  color: var(--pic-primary);
+  border-bottom-color: var(--pic-base-lighter);
+}
+
+:root[data-design-theme="pic"] .site-nav__link--active,
+:root[data-design-theme="pic"] .site-nav__link--active:hover {
+  background: transparent;
+  color: var(--pic-primary);
+  border-bottom-color: var(--pic-primary);
+  box-shadow: none;
+}
+
+:root[data-design-theme="pic"] .site-nav__submenu {
+  background: var(--pic-white);
+  border: 1px solid var(--pic-base-lighter);
+  border-radius: 0.25rem;
+  box-shadow: var(--shadow-menu);
+}
+
+/* ---------- Page surfaces (Card) ---------- */
+
+:root[data-design-theme="pic"] .app,
+:root[data-design-theme="pic"] .home__hero,
+:root[data-design-theme="pic"] .home-panel {
+  background: var(--pic-white);
+  border: 1px solid var(--pic-base-lighter);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow);
+  color: var(--pic-ink);
+}
+
+:root[data-design-theme="pic"] .app::before {
+  box-shadow: none;
+}
+
+:root[data-design-theme="pic"] .app {
+  padding: 2rem 0; /* units-4 */
+}
+
+:root[data-design-theme="pic"] .app__inner {
+  padding: 0 2rem;
+}
+
+:root[data-design-theme="pic"] .app__inner > * + * {
+  margin-top: 1.5rem; /* units-3 */
+}
+
+:root[data-design-theme="pic"] .collapsible-card,
+:root[data-design-theme="pic"] .form-panel,
+:root[data-design-theme="pic"] .portal-progress__panel {
+  background: var(--pic-white);
+  border: 1px solid var(--pic-base-lighter);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow);
+}
+
+:root[data-design-theme="pic"] .portal-progress__panel::after {
+  display: none;
+}
+
+/* Hero text on the home page sits on a white card. */
+:root[data-design-theme="pic"] .home__hero :is(h1, h2, p) {
+  color: var(--pic-ink);
+}
+
+/* ---------- Buttons ---------- */
+
+/* Forward actions (Save, Continue, Submit): success-dark, radius-md, no gradient or shadow. */
+:root[data-design-theme="pic"] :is(.primary, .usa-button:not(.usa-button--outline):not(.secondary):not(.usa-button--unstyled)) {
+  background: var(--pic-success-dark);
+  border: 2px solid var(--pic-success-dark);
+  color: var(--pic-white);
+  border-radius: 0.25rem;
+  box-shadow: none;
+  text-shadow: none;
+  transform: none;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  min-height: 2.75rem;
+}
+
+:root[data-design-theme="pic"] :is(.primary, .usa-button:not(.usa-button--outline):not(.secondary):not(.usa-button--unstyled)):hover {
+  background: var(--pic-success-dark);
+  border-color: var(--pic-ink);
+  color: var(--pic-white);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Secondary actions: white with a 2px ink outline. */
+:root[data-design-theme="pic"] :is(.secondary, .usa-button--outline, .home__tour-button) {
+  background: var(--pic-white);
+  border: 2px solid var(--pic-ink);
+  color: var(--pic-ink);
+  border-radius: 0.25rem;
+  box-shadow: none;
+  text-shadow: none;
+  transform: none;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  min-height: 2.75rem;
+}
+
+:root[data-design-theme="pic"] :is(.secondary, .usa-button--outline, .home__tour-button):hover {
+  background: var(--pic-base-lightest);
+  color: var(--pic-ink);
+  border-color: var(--pic-ink);
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-design-theme="pic"] :is(.primary, .secondary, .usa-button, .home__tour-button):disabled,
+:root[data-design-theme="pic"] :is(.primary, .secondary, .usa-button, .home__tour-button)[aria-disabled="true"] {
+  background: var(--pic-base-light);
+  border-color: var(--pic-base-light);
+  color: var(--pic-ink);
+  cursor: not-allowed;
+}
+
+:root[data-design-theme="pic"] .link-button {
+  color: var(--pic-primary);
+  text-decoration: underline;
+}
+
+/* ---------- Forms (FormField) ---------- */
+
+:root[data-design-theme="pic"] .form-panel :is(input, textarea, select),
+:root[data-design-theme="pic"] .settings__select {
+  border: 1px solid var(--pic-base-dark);
+  border-radius: 0;
+  background-color: var(--pic-white);
+  color: var(--pic-ink);
+  box-shadow: none;
+}
+
+:root[data-design-theme="pic"] .form-panel label,
+:root[data-design-theme="pic"] .form-panel .control-label {
+  color: var(--pic-ink);
+  font-weight: 700;
+}
+
+:root[data-design-theme="pic"] .form-panel .help-block,
+:root[data-design-theme="pic"] .form-panel .field-description {
+  color: var(--pic-base-dark);
+  font-size: 0.875rem; /* helper */
+}
+
+:root[data-design-theme="pic"] .form-panel .required,
+:root[data-design-theme="pic"] .form-panel .control-label .required {
+  color: var(--pic-error-dark);
+}
+
+/* Spacing between fields (units-205) and between a label, its helper and control. */
+:root[data-design-theme="pic"] .form-panel .form-group {
+  margin-bottom: 1.25rem;
+}
+
+:root[data-design-theme="pic"] .form-panel .form-group > .control-label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* Required-field messages: shown above the control, with an icon and words. */
+:root[data-design-theme="pic"] .form-panel .has-error :is(input, textarea, select) {
+  border: 2px solid var(--pic-error-dark);
+}
+
+:root[data-design-theme="pic"] .form-panel .has-error {
+  border-left: 4px solid var(--pic-error-dark);
+  padding-left: 1rem;
+}
+
+
+/* ---------- Status, flags and notes (Alert) ---------- */
+
+:root[data-design-theme="pic"] .collapsible-card__status {
+  border-radius: 2px;
+  background: var(--pic-white);
+  color: var(--pic-ink);
+  border: 1px solid var(--pic-base-lighter);
+  font-size: 0.75rem; /* chip */
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+:root[data-design-theme="pic"] .collapsible-card__status--danger {
+  background: var(--pic-warning-lighter);
+  border-color: var(--pic-yellow-20v);
+  color: var(--pic-ink);
+}
+
+:root[data-design-theme="pic"] .collapsible-card__status--danger .collapsible-card__status-indicator {
+  background: var(--pic-error-dark);
+}
+
+:root[data-design-theme="pic"] .collapsible-card__status--warning {
+  background: var(--pic-warning-lighter);
+  border-color: var(--pic-yellow-20v);
+  color: var(--pic-ink);
+}
+
+:root[data-design-theme="pic"] .collapsible-card__status--success {
+  background: var(--pic-white);
+  border-color: var(--pic-success-dark);
+  color: var(--pic-ink);
+}
+
+:root[data-design-theme="pic"] .collapsible-card__status--success .collapsible-card__status-indicator {
+  background: var(--pic-success);
+}
+
+:root[data-design-theme="pic"] .portal-progress__notice,
+:root[data-design-theme="pic"] .permit-start-page__notice,
+:root[data-design-theme="pic"] .status--warning {
+  background: var(--pic-warning-lighter);
+  border: 0;
+  border-left: 6px solid var(--pic-warning);
+  border-radius: 0;
+  color: var(--pic-ink);
+}
+
+:root[data-design-theme="pic"] .portal-progress__notice :is(strong, p, span, code) {
+  color: var(--pic-ink);
+}
+
+:root[data-design-theme="pic"] .status--error,
+:root[data-design-theme="pic"] .form-panel__status-message.status--error,
+:root[data-design-theme="pic"] .projects-page__error,
+:root[data-design-theme="pic"] [role="alert"]:not(.copilotKitSidebar *) {
+  border-radius: 0;
+}
+
+:root[data-design-theme="pic"] .status--success {
+  color: var(--pic-success-dark);
+}
+
+:root[data-design-theme="pic"] .badge,
+:root[data-design-theme="pic"] .integration-badge,
+:root[data-design-theme="pic"] .explorer-status-pill,
+:root[data-design-theme="pic"] .projects-tree__event-chip,
+:root[data-design-theme="pic"] .permit-start-page__sf299-flag {
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pic-ink);
+  background: var(--pic-base-lightest);
+  border: 1px solid var(--pic-base-lighter);
+}
+
+/* ---------- Guided tour ---------- */
+
+:root[data-design-theme="pic"] .site-tour__tooltip {
+  background: var(--pic-white);
+  color: var(--pic-ink);
+  border: 1px solid var(--pic-base-lighter);
+  border-radius: 2px;
+  box-shadow: var(--shadow-menu);
+  font-family: var(--ui-font-sans);
+}
+
+:root[data-design-theme="pic"] .site-tour__tooltip .introjs-progress .introjs-progressbar {
+  background: var(--pic-primary);
+}
+
+:root[data-design-theme="pic"] .site-tour__tooltip :is(.introjs-nextbutton, .introjs-donebutton) {
+  background: var(--pic-success-dark);
+  border: 2px solid var(--pic-success-dark);
+  color: var(--pic-white);
+  border-radius: 0.25rem;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+:root[data-design-theme="pic"] .site-tour__tooltip :is(.introjs-prevbutton, .introjs-skipbutton) {
+  background: var(--pic-white);
+  border: 2px solid var(--pic-ink);
+  color: var(--pic-ink);
+  border-radius: 0.25rem;
+}
+
+/* ---------- Modals ---------- */
+
+:root[data-design-theme="pic"] :is(.process-info-modal, .document-upload-modal, .delete-project-modal) {
+  border-radius: 2px;
+  box-shadow: var(--shadow-menu);
+}
+
+/* ---------- Footer-like navy project bar color is reserved; seasonal overlays stay opt-in ---------- */
+
+:root[data-design-theme="pic"] .pic-field-error,
+.pic-field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* units-1 */
+  margin: 0.25rem 0 0.5rem;
+  color: var(--pic-error-dark, var(--color-danger));
+  font-weight: 700;
+}
+
+.pic-field-error__icon {
+  flex: none;
+}
+
+/* Home page cards are white, like every other content card. */
+:root[data-design-theme="pic"] :is(.home__card, .home-card, .home__feature) {
+  background: var(--pic-white);
+  border: 1px solid var(--pic-base-lighter);
+  box-shadow: var(--shadow);
+}
+
+:root[data-design-theme="pic"] .site-nav__link,
+:root[data-design-theme="pic"] .site-nav__link--active {
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+/* Text inputs and selects outside the portal form follow FormField too. */
+:root[data-design-theme="pic"] :is(
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="search"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="url"],
+    input:not([type]),
+    select,
+    textarea
+  ):not(.copilotKitInput *):not(.copilotKitInput) {
+  border: 1px solid var(--pic-base-dark);
+  border-radius: 0;
+  background-color: var(--pic-white);
+  color: var(--pic-ink);
+  box-shadow: none;
+}

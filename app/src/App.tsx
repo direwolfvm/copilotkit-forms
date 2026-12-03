@@ -220,21 +220,19 @@ function Layout() {
               </svg>
             </span>
             <p className="site-banner__message">
-              <strong>This is NOT a US government website at all</strong>, but it’s still safe to be here!
+              <strong>This is a demonstration site.</strong> It is not an official U.S. government service.
             </p>
             <details className="site-banner__details">
-              <summary className="site-banner__summary">Here’s how you know</summary>
+              <summary className="site-banner__summary">What this means</summary>
               <div className="site-banner__content">
-                <p>
-                  HelpPermitMe is a demonstration project and uses a custom domain instead of a
-                  <code>.gov</code> address.
-                </p>
+                <p>HelpPermitMe is a prototype for trying out new permitting and environmental review tools.</p>
                 <ul>
+                  <li>Nothing you enter here is an official application or submission.</li>
+                  <li>Do not enter sensitive or personal information.</li>
                   <li>
-                    Even without <code>.gov</code>, the <strong>https://</strong> prefix shows your connection is
-                    encrypted.
+                    The <strong>https://</strong> prefix and the lock icon in your browser mean your connection to this
+                    demo is encrypted.
                   </li>
-                  <li>A lock icon next to the URL means your browser verified this site’s security certificate.</li>
                 </ul>
               </div>
             </details>
@@ -254,7 +252,7 @@ function Layout() {
               }
             >
               <span className="site-header__title">HelpPermitMe</span>
-              <span className="site-header__tagline">(an unofficial demo)</span>
+              <span className="site-header__tagline">Demonstration</span>
             </NavLink>
           </div>
           <button

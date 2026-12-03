@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 import RuntimeSelectionControl from "./components/RuntimeSelectionControl"
 import {
@@ -11,6 +11,7 @@ import { useHolidayTheme, type SeasonalTheme } from "./holidayThemeContext"
 import { useDesignTheme, type DesignTheme } from "./designThemeContext"
 
 import "./App.css"
+import { useDialogFocus } from "./hooks/useDialogFocus"
 
 function formatProjectLabel(project: ProjectHierarchy): string {
   const title = project.project.title?.trim()
@@ -26,6 +27,8 @@ type SettingsDeletePickerProps = {
 }
 
 function SettingsDeletePicker({ projects, onClose, onSelect }: SettingsDeletePickerProps) {
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialogFocus(dialogRef, true, onClose)
   const [selectedProjectId, setSelectedProjectId] = useState<number | "">(
     () => projects[0]?.project.id ?? ""
   )
@@ -36,6 +39,7 @@ function SettingsDeletePicker({ projects, onClose, onSelect }: SettingsDeletePic
     <div className="process-info-modal__backdrop" role="presentation" onClick={onClose}>
       <div
         className="process-info-modal settings__modal"
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-delete-picker-title"
@@ -202,6 +206,7 @@ export default function SettingsPage() {
                 value={designTheme}
                 onChange={(event) => setDesignTheme(event.target.value as DesignTheme)}
               >
+                <option value="pic">PIC Design System (default)</option>
                 <option value="old">Legacy</option>
                 <option value="new">New (token baseline)</option>
                 <option value="gold-marble">Gold + Marble</option>

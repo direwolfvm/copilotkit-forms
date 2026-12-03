@@ -18,7 +18,7 @@ The Copilot can map a conversational project description into structured fields,
 checklist items, reset the draft, and ask the integrated NEPA specialist questions using current
 project, checklist, and geospatial context. Review every suggested change before relying on it.
 
-The first visit offers a guided tour. Use **Take a tour** to replay it.
+Use **Take a tour** for a guided tour of the portal. It does not start on its own.
 
 ### Save and submit pre-screening
 
@@ -141,7 +141,8 @@ metrics. The analytics Copilot can interpret the currently loaded aggregates.
 
 - **Copilot runtime:** switch between the configured default runtime and the Permitting ADK proxy.
 - **Seasonal theme:** none, Christmas, Fourth of July, or unicorn.
-- **Visual theme:** Legacy, New token baseline, or Gold + Marble.
+- **Visual theme:** PIC Design System (the default, built from the Permitting Innovation Center Design
+  System's CORE USWDS tokens), Legacy, New token baseline, or Gold + Marble.
 - **Project maintenance:** an operator-oriented deletion tool for portal data.
 
 Theme choices and completed-tour flags are stored in the current browser's local storage. Runtime
