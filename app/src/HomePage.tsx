@@ -1,6 +1,7 @@
 import introJs from "intro.js"
 import "intro.js/introjs.css"
 import { useCallback } from "react"
+import IconTile, { type IconTileArea, type IconTileIcon } from "./components/IconTile"
 import { Link } from "react-router-dom"
 
 import { ArcgisSketchMap } from "./components/ArcgisSketchMap"
@@ -10,6 +11,8 @@ const TOUR_STORAGE_KEY = "homeSiteTourComplete"
 type FeaturePanel =
   | {
       kind: "internal"
+      icon: IconTileIcon
+      area: IconTileArea
       title: string
       description: string
       to: string
@@ -17,14 +20,18 @@ type FeaturePanel =
     }
   | {
       kind: "external"
+      icon: IconTileIcon
+      area: IconTileArea
       title: string
       description: string
       href: string
       linkLabel: string
     }
 
-const cards = [
+const cards: { title: string; description: string; to: string; linkLabel: string; icon: IconTileIcon; area: IconTileArea }[] = [
   {
+    icon: "folder",
+    area: "portal",
     title: "Projects overview",
     description:
       "Browse active permit applications, review their status and milestone progress at a glance, and jump into the supporting details for each project.",
@@ -32,6 +39,8 @@ const cards = [
     linkLabel: "View projects"
   },
   {
+    icon: "add",
+    area: "portal",
     title: "Start a new project",
     description:
       "Work with the copilot to start your project and initiate a pre-screening process to kick off permitting (simulated, of course).",
@@ -39,6 +48,8 @@ const cards = [
     linkLabel: "Open the portal"
   },
   {
+    icon: "map",
+    area: "resources",
     title: "Resources",
     description:
       "Explore geospatial screening and the permit and authorization inventory to understand constraints and likely permitting requirements before submission.",
@@ -50,6 +61,8 @@ const cards = [
 const featurePanels: FeaturePanel[] = [
   {
     kind: "internal",
+    icon: "info",
+    area: "about",
     title: "About HelpPermitMe",
     description:
       "Learn about the ideas behind this demo and how these tools can support more efficient permitting and environmental review processes.",
@@ -58,6 +71,8 @@ const featurePanels: FeaturePanel[] = [
   },
   {
     kind: "external",
+    icon: "launch",
+    area: "external",
     title: "ReviewWorks demo system",
     description:
       "Visit the ReviewWorks demonstration environment to see the integrated case-management experience that exchanges project and case data with HelpPermitMe.",
@@ -66,6 +81,8 @@ const featurePanels: FeaturePanel[] = [
   },
   {
     kind: "external",
+    icon: "launch",
+    area: "external",
     title: "PermitFast demo system",
     description:
       "Visit the PermitFast demonstration environment to explore its case-management workflows and shared data integration with HelpPermitMe.",
@@ -74,6 +91,8 @@ const featurePanels: FeaturePanel[] = [
   },
   {
     kind: "internal",
+    icon: "code",
+    area: "about",
     title: "Developer tools",
     description:
       "Explore the developer console to see how the CopilotKit integrations power AI-assisted workflows across the HelpPermitMe experience.",
@@ -143,14 +162,15 @@ export default function HomePage() {
           </button>
         </div>
         <p className="home__intro">
-          HelpPermitMe is an  demo that showcases how technology tools like AI can streamline project intake and review. Explore the
+          HelpPermitMe is a demo that showcases how technology tools like AI can streamline project intake and review. Explore the
           tools below to see how project tracking, application portals, and geospatial screening tools come together in one place.
         </p>
       </section>
 
       <section className="home__cards" aria-label="Explore HelpPermitMe">
         {cards.map((card) => (
-          <article key={card.title} className="home-card">
+          <article key={card.title} className="home-card" data-area={card.area}>
+            <IconTile icon={card.icon} area={card.area} />
             <h2 className="home-card__title">{card.title}</h2>
             <p className="home-card__body">{card.description}</p>
             <Link to={card.to} className="home-card__action">
@@ -165,8 +185,9 @@ export default function HomePage() {
 
       <section className="home__feature-panels" aria-label="Dive deeper into HelpPermitMe">
         {featurePanels.map((panel) => (
-          <article key={panel.title} className="home-panel">
+          <article key={panel.title} className="home-panel" data-area={panel.area}>
             <div className="home-panel__content">
+              <IconTile icon={panel.icon} area={panel.area} />
               <h2 className="home-panel__title">{panel.title}</h2>
               <p className="home-panel__body">{panel.description}</p>
             </div>
