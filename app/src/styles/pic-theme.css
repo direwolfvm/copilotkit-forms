@@ -515,3 +515,123 @@
 :root[data-design-theme="pic"] .permit-start-page__warning :is(p, strong) {
   color: var(--pic-ink);
 }
+
+/* ---------- Color pass (2026-12-04): navy hero bands, area icon tiles, footer ---------- */
+
+/* Area colors: each section's icon tiles use its own color. Card backgrounds stay white. */
+:root[data-design-theme="pic"] [data-area="portal"] { --pic-area: var(--pic-area-portal); }
+:root[data-design-theme="pic"] [data-area="resources"] { --pic-area: var(--pic-area-resources); }
+:root[data-design-theme="pic"] [data-area="dashboard"] { --pic-area: var(--pic-area-dashboard); }
+:root[data-design-theme="pic"] [data-area="about"] { --pic-area: var(--pic-area-about); }
+:root[data-design-theme="pic"] [data-area="external"] { --pic-area: var(--pic-area-external); }
+
+:root[data-design-theme="pic"] .pic-icon-tile {
+  background: var(--pic-area, var(--pic-primary));
+  border-radius: 0.25rem; /* radius-md */
+}
+
+:root[data-design-theme="pic"] .pic-icon-tile::before {
+  background: var(--pic-white);
+}
+
+/* Hero bands: navy (CORE, same as the case project bar) with white text. */
+:root[data-design-theme="pic"] .home__hero,
+:root[data-design-theme="pic"] .hub-page__header {
+  background: var(--pic-navy);
+  border: 0;
+  border-radius: 0.5rem;
+  box-shadow: none;
+  color: var(--pic-white);
+}
+
+:root[data-design-theme="pic"] .home__hero :is(h1, h2, p),
+:root[data-design-theme="pic"] .hub-page__header :is(h1, p) {
+  color: var(--pic-white);
+}
+
+:root[data-design-theme="pic"] :is(.home__eyebrow, .hub-page__eyebrow) {
+  color: var(--pic-primary-lighter);
+}
+
+:root[data-design-theme="pic"] .hub-page__header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  align-items: start;
+  padding: 1.5rem 2rem;
+}
+
+:root[data-design-theme="pic"] .hub-page__header > .pic-icon-tile {
+  grid-row: span 3;
+}
+
+/* On navy, the secondary button inverts: white outline and text. */
+:root[data-design-theme="pic"] .home__hero .home__tour-button {
+  background: transparent;
+  border-color: var(--pic-white);
+  color: var(--pic-white);
+}
+
+:root[data-design-theme="pic"] .home__hero .home__tour-button:hover {
+  background: var(--pic-white);
+  color: var(--pic-navy);
+}
+
+:root[data-design-theme="pic"] :is(.home__hero, .hub-page__header) :focus-visible {
+  outline-color: var(--pic-yellow-20v);
+}
+
+/* Cards with a tile: tile above the heading. */
+:root[data-design-theme="pic"] .hub-page__card,
+:root[data-design-theme="pic"] .home-card {
+  background: var(--pic-white);
+  border: 1px solid var(--pic-base-lighter);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow);
+}
+
+:root[data-design-theme="pic"] .home-panel__content > .pic-icon-tile {
+  margin-bottom: 0.75rem;
+}
+
+:root[data-design-theme="pic"] .hub-page__link {
+  color: var(--pic-primary);
+  text-decoration: underline;
+}
+
+/* Integration chips: gray by default; only integrated items get a color, with a tick. */
+:root[data-design-theme="pic"] .integration-badge .integration-badge__dot {
+  display: none;
+}
+
+:root[data-design-theme="pic"] .integration-badge--integrated {
+  color: var(--pic-success-dark);
+  border-color: var(--pic-success-dark);
+  background: var(--pic-white);
+}
+
+:root[data-design-theme="pic"] .integration-badge--integrated::before {
+  content: "";
+  width: 0.875rem;
+  height: 0.875rem;
+  background: var(--pic-success-dark);
+  -webkit-mask: url("../../node_modules/@uswds/uswds/dist/img/usa-icons/check_circle.svg") center / contain no-repeat;
+  mask: url("../../node_modules/@uswds/uswds/dist/img/usa-icons/check_circle.svg") center / contain no-repeat;
+}
+
+:root[data-design-theme="pic"] .integration-badge--manual {
+  color: var(--pic-base-dark);
+}
+
+/* Footer: navy, matching the hero bands. */
+:root[data-design-theme="pic"] .site-footer {
+  background: var(--pic-navy);
+  border-top: 0;
+  color: var(--pic-white);
+  margin-top: 2rem;
+}
+
+:root[data-design-theme="pic"] .site-footer__links a {
+  color: var(--pic-white);
+  text-decoration: underline;
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { NavLink, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom"
+import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom"
 
 import "./App.css"
 import HomePage from "./HomePage"
@@ -490,9 +490,7 @@ function Layout() {
                   : "site-nav__link site-nav__link--icon"
               }
             >
-              <span className="site-nav__icon" aria-hidden="true" role="img">
-                ⚙️
-              </span>
+              <span className="site-nav__icon site-nav__icon--settings" aria-hidden="true" />
               <span className="visually-hidden">Settings</span>
             </NavLink>
           </nav>
@@ -501,6 +499,20 @@ function Layout() {
       <main className="site-main">
         <Outlet />
       </main>
+      <footer className="site-footer">
+        <div className="site-footer__inner">
+          <p className="site-footer__name">HelpPermitMe</p>
+          <p className="site-footer__note">
+            A demonstration of technology in permitting and environmental review. Not an official
+            U.S. government service.
+          </p>
+          <nav className="site-footer__links" aria-label="Footer">
+            <Link to="/about">About</Link>
+            <Link to="/resources">Resources</Link>
+            <Link to="/developer-tools">Developer tools</Link>
+          </nav>
+        </div>
+      </footer>
     </div>
   )
 }

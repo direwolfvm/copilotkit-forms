@@ -6116,3 +6116,95 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Icon tiles (decorative, one white USWDS icon on a colored square) ---------- */
+
+.pic-icon-tile {
+  --icon-tile-size: 2.5rem;
+  --icon-tile-glyph: 1.5rem;
+  display: inline-flex;
+  flex: none;
+  width: var(--icon-tile-size);
+  height: var(--icon-tile-size);
+  border-radius: var(--ui-radius-control, 8px);
+  background: var(--accent-dark);
+  position: relative;
+}
+
+.pic-icon-tile--lg {
+  --icon-tile-size: 3rem;
+  --icon-tile-glyph: 1.75rem;
+}
+
+.pic-icon-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--icon-tile-glyph);
+  height: var(--icon-tile-glyph);
+  background: var(--surface, white);
+  -webkit-mask: var(--icon-tile-mask) center / contain no-repeat;
+  mask: var(--icon-tile-mask) center / contain no-repeat;
+}
+
+.pic-icon-tile[data-icon="add"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/add_circle.svg"); }
+.pic-icon-tile[data-icon="folder"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/folder_open.svg"); }
+.pic-icon-tile[data-icon="search"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/search.svg"); }
+.pic-icon-tile[data-icon="map"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/map.svg"); }
+.pic-icon-tile[data-icon="list"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/list.svg"); }
+.pic-icon-tile[data-icon="account_balance"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/account_balance.svg"); }
+.pic-icon-tile[data-icon="groups"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/groups.svg"); }
+.pic-icon-tile[data-icon="insights"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/insights.svg"); }
+.pic-icon-tile[data-icon="assessment"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/assessment.svg"); }
+.pic-icon-tile[data-icon="info"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/info_outline.svg"); }
+.pic-icon-tile[data-icon="launch"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/launch.svg"); }
+.pic-icon-tile[data-icon="code"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/code.svg"); }
+.pic-icon-tile[data-icon="work"] { --icon-tile-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/work.svg"); }
+
+.site-nav__icon--settings::before {
+  content: "";
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  -webkit-mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/settings.svg") center / contain no-repeat;
+  mask: url("../node_modules/@uswds/uswds/dist/img/usa-icons/settings.svg") center / contain no-repeat;
+}
+
+/* ---------- Site footer ---------- */
+
+.site-footer {
+  flex: none;
+  background: var(--surface-muted);
+  border-top: 1px solid var(--border);
+  color: var(--color-text);
+}
+
+.site-footer__inner {
+  width: min(1100px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 2rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.site-footer__name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.site-footer__note {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-footer__links a {
+  color: inherit;
+  font-weight: 600;
+}

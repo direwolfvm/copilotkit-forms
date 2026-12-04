@@ -548,6 +548,16 @@
   --pic-info-lighter: #e7f6f8;
   --pic-navy: #0d132d;
 
+  /* Area colors for icon tiles on general pages. EXTENDED tokens, chosen by Jordan
+     (2026-12-04, "Core plus area colors"): accent-cool-darker and accent-warm-dark. */
+  --pic-accent-cool-darker: #07648d; /* EXTENDED accent-cool-darker */
+  --pic-accent-warm-dark: #c05600; /* EXTENDED accent-warm-dark */
+  --pic-area-portal: var(--pic-primary);
+  --pic-area-resources: var(--pic-accent-cool-darker);
+  --pic-area-dashboard: var(--pic-accent-warm-dark);
+  --pic-area-about: var(--pic-primary-dark);
+  --pic-area-external: var(--pic-base-dark);
+
   --ui-radius-surface: 0.5rem; /* radius-lg: content cards */
   --ui-radius-control: 0.25rem; /* radius-md: buttons, option cards */
   --ui-radius-pill: 0.25rem; /* radius-md: buttons and chips that were pills */
