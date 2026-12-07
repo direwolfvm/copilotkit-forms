@@ -11,7 +11,9 @@ const reactRefreshConfig = {
 }
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // src/vendor holds source snapshots that are linted in their own repository
+  // (see each UPSTREAM.md). They are still typechecked and built here.
+  globalIgnores(['dist', 'src/vendor']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],

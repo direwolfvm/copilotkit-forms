@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import type { ReactNode } from "react"
 import { useSearchParams } from "react-router-dom"
-import Form from "@rjsf/core"
+import { Form } from "./vendor/rjsf-uswds"
+import "./vendor/rjsf-uswds/styles.css"
 import type { IChangeEvent } from "@rjsf/core"
 import validator from "@rjsf/validator-ajv8"
 
@@ -757,6 +758,8 @@ export default function Section106StartPage() {
                       <div className="permit-start-page__custom-form-shell">
                         <Form
                           key={activeSection.id}
+                          // Not the default "root": the page's mount node already has that id.
+                          idPrefix="section106"
                           schema={activeSchemaForRjsf}
                           uiSchema={activeUiSchema}
                           formData={sectionDrafts[activeSection.id] ?? {}}

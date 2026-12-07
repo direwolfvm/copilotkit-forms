@@ -291,14 +291,18 @@
 }
 
 :root[data-design-theme="pic"] .form-panel .help-block,
+:root[data-design-theme="pic"] .form-panel .usa-hint,
 :root[data-design-theme="pic"] .form-panel .field-description {
   color: var(--pic-base-dark);
   font-size: 0.875rem; /* helper */
 }
 
 :root[data-design-theme="pic"] .form-panel .required,
+:root[data-design-theme="pic"] .form-panel .usa-hint--required,
 :root[data-design-theme="pic"] .form-panel .control-label .required {
   color: var(--pic-error-dark);
+  font-size: inherit;
+  text-decoration: none;
 }
 
 /* Spacing between fields (units-205) and between a label, its helper and control. */
@@ -311,12 +315,13 @@
   margin-bottom: 0.25rem;
 }
 
-/* Required-field messages: shown above the control, with an icon and words. */
-:root[data-design-theme="pic"] .form-panel .has-error :is(input, textarea, select) {
+/* Required-field messages: shown above the control, with an icon and words.
+   The rjsf-uswds theme marks the group and the control; these set the PIC color. */
+:root[data-design-theme="pic"] .form-panel :is(.has-error, .usa-form-group--error) :is(input, textarea, select) {
   border: 2px solid var(--pic-error-dark);
 }
 
-:root[data-design-theme="pic"] .form-panel .has-error {
+:root[data-design-theme="pic"] .form-panel :is(.has-error, .usa-form-group--error) {
   border-left: 4px solid var(--pic-error-dark);
   padding-left: 1rem;
 }
