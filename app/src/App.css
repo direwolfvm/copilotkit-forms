@@ -937,40 +937,67 @@
   box-shadow: 0 0 0 2px var(--alpha-accent-25);
 }
 
-.process-info-modal__backdrop {
-  position: fixed;
-  inset: 0;
-  background: var(--alpha-slate-55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2.5rem 1.5rem;
+/* ---------- Dialogs ----------
+   Every dialog renders through components/Modal.tsx, which writes the USWDS
+   modal markup. These rules are the design-theme layer on top of it. */
+.usa-modal-wrapper.is-visible {
+  left: 0;
+  top: 0;
   z-index: 1000;
 }
 
-.process-info-modal {
+.usa-modal-overlay {
+  background: var(--alpha-slate-55);
+}
+
+.app-modal {
   background: var(--surface);
   color: var(--color-text);
-  border-radius: var(--ui-radius-surface, 20px);
+  font-family: inherit;
   border: 1px solid var(--border-strong);
+  border-radius: var(--ui-radius-surface, 20px);
   box-shadow: 0 28px 60px var(--alpha-slate-25);
-  width: min(720px, 100%);
-  max-height: 92vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
 }
 
-.process-info-modal__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1.75rem 1.75rem 1.5rem;
-  border-bottom: 1px solid var(--border);
+.app-modal:focus {
+  outline: none;
 }
 
-.process-info-modal__eyebrow {
+.app-modal--narrow {
+  max-width: 520px;
+}
+
+.app-modal--medium {
+  max-width: 720px;
+}
+
+.app-modal--wide {
+  max-width: 1040px;
+}
+
+.app-modal .usa-modal__main {
+  max-width: none;
+  padding: 0.5rem 1.75rem 2rem;
+}
+
+.app-modal .usa-modal__heading {
+  margin: 0 0 1.25rem;
+  font-family: inherit;
+  font-size: clamp(1.45rem, 2vw + 1.05rem, 1.85rem);
+  color: var(--color-heading);
+}
+
+.app-modal .usa-modal__close {
+  margin-right: 0.5rem;
+  color: color-mix(in srgb, var(--color-text-muted) 70%, var(--color-text) 30%);
+}
+
+.app-modal .usa-modal__close:hover,
+.app-modal .usa-modal__close:focus-visible {
+  color: var(--color-heading);
+}
+
+.app-modal__eyebrow {
   margin: 0 0 0.35rem;
   font-size: 0.85rem;
   letter-spacing: 0.08em;
@@ -979,37 +1006,8 @@
   font-weight: 600;
 }
 
-.process-info-modal__header h2 {
-  margin: 0;
-  font-size: clamp(1.45rem, 2vw + 1.05rem, 1.85rem);
-  color: var(--color-heading);
-}
-
-.process-info-modal__close {
-  border: none;
-  background: transparent;
-  color: color-mix(in srgb, var(--color-text-muted) 70%, var(--color-text) 30%);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0.25rem;
-  border-radius: 999px;
-}
-
-.process-info-modal__close:hover,
-.process-info-modal__close:focus-visible {
-  color: var(--color-heading);
-  background: color-mix(in srgb, var(--surface) 85%, var(--accent) 15%);
-}
-
-.process-info-modal__close:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
+.app-modal__body,
 .process-info-modal__body {
-  padding: 1.5rem 1.75rem 2rem;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
@@ -1122,73 +1120,10 @@
   gap: 0.75rem;
 }
 
-.document-upload-modal__backdrop {
-  position: fixed;
-  inset: 0;
-  background: var(--alpha-slate-55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1.5rem;
-  z-index: 1000;
-}
-
-.document-upload-modal {
-  background: var(--surface);
-  color: var(--color-text);
-  border-radius: var(--ui-radius-surface, 18px);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 24px 56px var(--alpha-slate-22);
-  width: min(520px, 100%);
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.document-upload-modal__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.5rem 1.75rem 1.25rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.document-upload-modal__header h2 {
-  margin: 0;
-  font-size: clamp(1.25rem, 1.5vw + 1rem, 1.6rem);
-  color: var(--color-heading);
-}
-
-.document-upload-modal__close {
-  border: none;
-  background: transparent;
-  color: color-mix(in srgb, var(--color-text-muted) 70%, var(--color-text) 30%);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0.25rem;
-  border-radius: 999px;
-}
-
-.document-upload-modal__close:hover,
-.document-upload-modal__close:focus-visible {
-  color: var(--color-heading);
-  background: color-mix(in srgb, var(--surface) 85%, var(--accent) 15%);
-}
-
-.document-upload-modal__close:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .document-upload-modal__form {
-  padding: 1.5rem 1.75rem 1.75rem;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  overflow-y: auto;
 }
 
 .document-upload-modal__field {
@@ -1243,25 +1178,6 @@
   gap: 0.75rem;
 }
 
-@media (max-width: 640px) {
-  .document-upload-modal__backdrop {
-    padding: 1.5rem 1rem;
-  }
-
-  .document-upload-modal {
-    width: 100%;
-    max-height: 95vh;
-  }
-
-  .document-upload-modal__header {
-    padding: 1.35rem 1.5rem 1.1rem;
-  }
-
-  .document-upload-modal__form {
-    padding: 1.25rem 1.5rem 1.5rem;
-  }
-}
-
 @media (max-width: 720px) {
   .pre-screening-footer__row {
     flex-direction: column;
@@ -1284,18 +1200,6 @@
 
   .process-info-definition {
     grid-template-columns: 1fr;
-  }
-
-  .process-info-modal {
-    max-height: 95vh;
-  }
-
-  .process-info-modal__header {
-    padding: 1.5rem 1.5rem 1.25rem;
-  }
-
-  .process-info-modal__body {
-    padding: 1.25rem 1.5rem 1.75rem;
   }
 }
 
@@ -3563,10 +3467,6 @@
   gap: 0.75rem;
 }
 
-.permit-start-page__custom-form-modal {
-  width: min(1040px, 100%);
-}
-
 .permit-start-page__sf299 {
   display: grid;
   grid-template-columns: minmax(220px, 280px) 1fr;
@@ -3706,8 +3606,8 @@
   border-color: #b50909;
 }
 
-.delete-project-modal {
-  width: min(640px, 100%);
+.delete-project-modal.app-modal {
+  max-width: 640px;
 }
 
 .delete-project-modal__options {
@@ -3898,21 +3798,8 @@
   }
 }
 
-.permit-start-page__custom-form-modal .process-info-modal__header {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--accent) 16%, var(--surface) 84%),
-    color-mix(in srgb, var(--surface-muted) 70%, white 30%)
-  );
-}
-
 .permit-start-page__custom-form-modal .process-info-modal__body {
   gap: 1rem;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--surface-muted) 40%, var(--surface) 60%),
-    var(--surface)
-  );
 }
 
 .permit-start-page__custom-form-shell {
@@ -4734,10 +4621,6 @@
   outline: none;
   border-color: color-mix(in srgb, var(--color-heading) 65%, var(--border) 35%);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-heading) 20%, transparent);
-}
-
-.settings__modal {
-  max-width: 640px;
 }
 
 .settings__modal-body {

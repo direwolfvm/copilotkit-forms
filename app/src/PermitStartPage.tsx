@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import type { ChangeEvent, FormEvent, ReactNode } from "react"
 import { useSearchParams } from "react-router-dom"
 import { Form } from "./vendor/rjsf-uswds"
@@ -33,7 +33,7 @@ import {
 import { loadProjectPortalState } from "./utils/projectPersistence"
 import { ProjectPersistenceError, type ProcessInformation } from "./utils/projectPersistence"
 import type { GeospatialResultsState } from "./types/geospatial"
-import { useDialogFocus } from "./hooks/useDialogFocus"
+import { Modal } from "./components/Modal"
 import { HandoffNote } from "./components/HandoffNote"
 
 const ROW_AUTHORIZATION_SF299_TITLE = `${ROW_AUTHORIZATION_LABEL} (SF-299)`
@@ -991,30 +991,6 @@ function PermitflowSf299FormModal({
   onSave,
   onSubmit
 }: PermitflowSf299FormModalProps) {
-  const dialogRef = useRef<HTMLDivElement>(null)
-  useDialogFocus(dialogRef, true)
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault()
-        onDismiss()
-      }
-    }
-    window.addEventListener("keydown", handleKeyDown)
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown)
-    }
-  }, [onDismiss])
-
-  useEffect(() => {
-    const { body } = document
-    const previousOverflow = body.style.overflow
-    body.style.overflow = "hidden"
-    return () => {
-      body.style.overflow = previousOverflow
-    }
-  }, [])
-
   const isAuthenticated = Boolean(auth)
   const info = state.status === "success" ? state.info : undefined
   const formSections = useMemo(
@@ -1042,29 +1018,15 @@ function PermitflowSf299FormModal({
     : undefined
 
   return (
-    <div className="process-info-modal__backdrop" role="presentation" onClick={onDismiss}>
-      <div
-        className="process-info-modal permit-start-page__custom-form-modal"
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="permitflow-custom-form-modal-title"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <header className="process-info-modal__header">
-          <div>
-            <p className="process-info-modal__eyebrow">{ROW_AUTHORIZATION_SF299_TITLE}</p>
-            <h2 id="permitflow-custom-form-modal-title">SF-299 application</h2>
-          </div>
-          <button
-            type="button"
-            className="process-info-modal__close"
-            onClick={onDismiss}
-            aria-label="Close SF-299 application dialog"
-          >
-            ×
-          </button>
-        </header>
+    <Modal
+      headingId="permitflow-custom-form-modal-title"
+      heading="SF-299 application"
+      eyebrow={ROW_AUTHORIZATION_SF299_TITLE}
+      onDismiss={onDismiss}
+      closeLabel="Close SF-299 application dialog"
+      width="wide"
+      className="permit-start-page__custom-form-modal"
+    >
         <div className="process-info-modal__body">
           {state.status === "loading" || state.status === "idle" ? (
             <p className="permit-start-page__status" role="status" aria-live="polite">
@@ -1225,7 +1187,6 @@ function PermitflowSf299FormModal({
             </p>
           ) : null}
         </div>
-      </div>
-    </div>
+    </Modal>
   )
 }

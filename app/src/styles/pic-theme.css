@@ -216,7 +216,7 @@
 
 /* Forward actions (Save, Continue, Submit): success-dark, radius-md, no gradient or shadow.
    usa-button--secondary is the USWDS destructive button and keeps its own red. */
-:root[data-design-theme="pic"] :is(.primary, .usa-button:not(.usa-button--outline):not(.secondary):not(.usa-button--unstyled):not(.usa-button--secondary)) {
+:root[data-design-theme="pic"] :is(.primary, .usa-button:not(.usa-button--outline):not(.secondary):not(.usa-button--unstyled):not(.usa-button--secondary):not(.usa-modal__close)) {
   background: var(--pic-success-dark);
   border: 2px solid var(--pic-success-dark);
   color: var(--pic-white);
@@ -230,7 +230,7 @@
   min-height: 2.75rem;
 }
 
-:root[data-design-theme="pic"] :is(.primary, .usa-button:not(.usa-button--outline):not(.secondary):not(.usa-button--unstyled):not(.usa-button--secondary)):hover {
+:root[data-design-theme="pic"] :is(.primary, .usa-button:not(.usa-button--outline):not(.secondary):not(.usa-button--unstyled):not(.usa-button--secondary):not(.usa-modal__close)):hover {
   background: var(--pic-success-dark);
   border-color: var(--pic-ink);
   color: var(--pic-white);
@@ -449,7 +449,7 @@
 
 /* ---------- Modals ---------- */
 
-:root[data-design-theme="pic"] :is(.process-info-modal, .document-upload-modal, .delete-project-modal) {
+:root[data-design-theme="pic"] .app-modal {
   border-radius: 2px;
   box-shadow: var(--shadow-menu);
 }

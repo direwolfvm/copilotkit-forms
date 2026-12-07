@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 import RuntimeSelectionControl from "./components/RuntimeSelectionControl"
 import {
@@ -11,7 +11,7 @@ import { useHolidayTheme, type SeasonalTheme } from "./holidayThemeContext"
 import { useDesignTheme, type DesignTheme } from "./designThemeContext"
 
 import "./App.css"
-import { useDialogFocus } from "./hooks/useDialogFocus"
+import { Modal } from "./components/Modal"
 
 function formatProjectLabel(project: ProjectHierarchy): string {
   const title = project.project.title?.trim()
@@ -27,8 +27,6 @@ type SettingsDeletePickerProps = {
 }
 
 function SettingsDeletePicker({ projects, onClose, onSelect }: SettingsDeletePickerProps) {
-  const dialogRef = useRef<HTMLDivElement>(null)
-  useDialogFocus(dialogRef, true, onClose)
   const [selectedProjectId, setSelectedProjectId] = useState<number | "">(
     () => projects[0]?.project.id ?? ""
   )
@@ -36,25 +34,15 @@ function SettingsDeletePicker({ projects, onClose, onSelect }: SettingsDeletePic
   const selected = projects.find((entry) => entry.project.id === selectedProjectId)
 
   return (
-    <div className="process-info-modal__backdrop" role="presentation" onClick={onClose}>
-      <div
-        className="process-info-modal settings__modal"
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="settings-delete-picker-title"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <header className="process-info-modal__header">
-          <p className="process-info-modal__eyebrow">Project maintenance</p>
-          <h2 id="settings-delete-picker-title">Delete a project</h2>
-          <button className="process-info-modal__close" type="button" onClick={onClose} aria-label="Close dialog">
-            <svg viewBox="0 0 18 18" aria-hidden="true">
-              <path d="m4.5 4.5 9 9m0-9-9 9" fill="none" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </button>
-        </header>
-        <div className="process-info-modal__body settings__modal-body">
+    <Modal
+      headingId="settings-delete-picker-title"
+      heading="Delete a project"
+      eyebrow="Project maintenance"
+      onDismiss={onClose}
+      closeLabel="Close dialog"
+      width="medium"
+    >
+        <div className="app-modal__body settings__modal-body">
           <p>
             Choose the project to delete. The next step confirms exactly what will be removed,
             including optional cleanup of linked permit applications in PermitFast, ReviewWorks,
@@ -92,8 +80,7 @@ function SettingsDeletePicker({ projects, onClose, onSelect }: SettingsDeletePic
             </button>
           </div>
         </div>
-      </div>
-    </div>
+    </Modal>
   )
 }
 
