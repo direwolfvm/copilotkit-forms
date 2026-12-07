@@ -26,6 +26,7 @@ import ProjectExplorerPage from "./ProjectExplorerPage"
 import ProjectDetailPage from "./ProjectDetailPage"
 import { useHolidayTheme } from "./holidayThemeContext"
 import SeasonalOverlay from "./components/SeasonalOverlay"
+import GovernmentBanner from "./components/GovernmentBanner"
 
 const SEASONAL_NAV_GLYPHS = {
   christmas: "❄️ 🎄 🎅 🎁 ❄️",
@@ -34,7 +35,7 @@ const SEASONAL_NAV_GLYPHS = {
 } as const
 
 function Layout() {
-  const bannerRef = useRef<HTMLElement | null>(null)
+  const bannerRef = useRef<HTMLDivElement | null>(null)
   const headerRef = useRef<HTMLElement | null>(null)
   const bannerVisibleHeightRef = useRef<number | undefined>(undefined)
   const dropdownCloseTimeoutRef = useRef<number | null>(null)
@@ -205,40 +206,12 @@ function Layout() {
   return (
     <div className="site-shell">
       {seasonalTheme !== "none" ? <SeasonalOverlay theme={seasonalTheme} /> : null}
-      <section ref={bannerRef} className="site-banner" aria-label="Website disclaimer">
-        <div className="site-banner__inner">
-          <div className="site-banner__bar">
-            <span className="site-banner__icon" aria-hidden="true">
-              <svg
-                className="site-banner__icon-graphic"
-                viewBox="0 0 24 24"
-                role="img"
-                focusable="false"
-                aria-hidden="true"
-              >
-                <path d="M12 1.75a4.75 4.75 0 0 0-4.75 4.75v2.5H6.5A2.75 2.75 0 0 0 3.75 11.75v7.5A2.75 2.75 0 0 0 6.5 22h11a2.75 2.75 0 0 0 2.75-2.75v-7.5A2.75 2.75 0 0 0 17.5 9.25h-.75v-2.5A4.75 4.75 0 0 0 12 1.75Zm-3.25 4.75a3.25 3.25 0 0 1 6.5 0v2.5h-6.5Zm8.75 4H6.5c-.69 0-1.25.56-1.25 1.25v7.5c0 .69.56 1.25 1.25 1.25h11c.69 0 1.25-.56 1.25-1.25v-7.5c0-.69-.56-1.25-1.25-1.25Z" />
-              </svg>
-            </span>
-            <p className="site-banner__message">
-              <strong>This is a demonstration site.</strong> It is not an official U.S. government service.
-            </p>
-            <details className="site-banner__details">
-              <summary className="site-banner__summary">What this means</summary>
-              <div className="site-banner__content">
-                <p>HelpPermitMe is a prototype for trying out new permitting and environmental review tools.</p>
-                <ul>
-                  <li>Nothing you enter here is an official application or submission.</li>
-                  <li>Do not enter sensitive or personal information.</li>
-                  <li>
-                    The <strong>https://</strong> prefix and the lock icon in your browser mean your connection to this
-                    demo is encrypted.
-                  </li>
-                </ul>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
+      <a className="usa-skipnav" href="#main-content">
+        Skip to main content
+      </a>
+      <div ref={bannerRef} className="site-banner">
+        <GovernmentBanner />
+      </div>
       <header ref={headerRef} className="site-header">
         <div className="site-header__inner">
           <div className="site-header__brand">
@@ -318,7 +291,7 @@ function Layout() {
               >
                 Resources
               </NavLink>
-              <div className="site-nav__submenu" role="menu" aria-label="Resources pages">
+              <div className="site-nav__submenu" role="group" aria-label="Resources pages">
                 <NavLink
                   to="/resources/geospatial-screening"
                   className={({ isActive }) =>
@@ -391,7 +364,7 @@ function Layout() {
               >
                 Portal
               </NavLink>
-              <div className="site-nav__submenu" role="menu" aria-label="Portal pages">
+              <div className="site-nav__submenu" role="group" aria-label="Portal pages">
                 <NavLink
                   to="/portal/new"
                   className={({ isActive }) =>
@@ -442,7 +415,7 @@ function Layout() {
               >
                 Dashboard
               </NavLink>
-              <div className="site-nav__submenu" role="menu" aria-label="Dashboard pages">
+              <div className="site-nav__submenu" role="group" aria-label="Dashboard pages">
                 <NavLink
                   to="/dashboard/project-explorer"
                   className={({ isActive }) =>
@@ -496,15 +469,15 @@ function Layout() {
           </nav>
         </div>
       </header>
-      <main className="site-main">
+      <main className="site-main" id="main-content">
         <Outlet />
       </main>
       <footer className="site-footer">
         <div className="site-footer__inner">
           <p className="site-footer__name">HelpPermitMe</p>
           <p className="site-footer__note">
-            A demonstration of technology in permitting and environmental review. Not an official
-            U.S. government service.
+            A demonstration of technology in permitting and environmental review. Not a functioning
+            government service.
           </p>
           <nav className="site-footer__links" aria-label="Footer">
             <Link to="/about">About</Link>

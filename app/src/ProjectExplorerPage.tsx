@@ -343,12 +343,12 @@ export default function ProjectExplorerPage() {
               <table className="explorer-table">
                 <thead>
                   <tr>
-                    <th className="explorer-table__col--project">Project</th>
-                    <th className="explorer-table__col--year">Start Year</th>
-                    <th className="explorer-table__col--status">Status</th>
-                    <th className="explorer-table__col--sector">Sector</th>
-                    <th className="explorer-table__col--type">Type</th>
-                    <th className="explorer-table__col--location">Location</th>
+                    <th scope="col" className="explorer-table__col--project">Project</th>
+                    <th scope="col" className="explorer-table__col--year">Start Year</th>
+                    <th scope="col" className="explorer-table__col--status">Status</th>
+                    <th scope="col" className="explorer-table__col--sector">Sector</th>
+                    <th scope="col" className="explorer-table__col--type">Type</th>
+                    <th scope="col" className="explorer-table__col--location">Location</th>
                   </tr>
                 </thead>
                 <tbody>
