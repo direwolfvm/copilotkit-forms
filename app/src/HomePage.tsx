@@ -157,7 +157,7 @@ export default function HomePage() {
             <p className="home__eyebrow">Welcome to HelpPermitMe</p>
             <h1 id="home-hero-heading">Explore technology in permitting and environmental review</h1>
           </div>
-          <button type="button" className="home__tour-button" onClick={() => startTour()}>
+          <button type="button" className="usa-button usa-button--outline home__tour-button" onClick={() => startTour()}>
             Take a Tour
           </button>
         </div>

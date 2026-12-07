@@ -138,7 +138,7 @@ function NepassistSummaryTable({ items }: { items: NepassistSummaryItem[] }) {
           <section className="geospatial-results__category" key={category}>
             <h5>{category}</h5>
             <div className="geospatial-results__table-wrapper">
-              <table className="geospatial-results__table geospatial-results__table--compact">
+              <table className="usa-table geospatial-results__table geospatial-results__table--compact">
                 <thead>
                   <tr>
                     <th className="geospatial-results__result-column" scope="col">Result</th>
@@ -214,7 +214,7 @@ function ListedSpeciesSection({ items }: { items: Array<string | IpacListedSpeci
         <section className="geospatial-results__category" key={group}>
           <h5>{group}</h5>
           <div className="geospatial-results__table-wrapper">
-            <table className="geospatial-results__table">
+            <table className="usa-table geospatial-results__table">
               <thead>
                 <tr>
                   <th scope="col">Species</th>
@@ -362,7 +362,7 @@ function MigratoryBirdsSection({ items }: { items: Array<string | IpacMigratoryB
   return (
     <>
       <div className="geospatial-results__table-wrapper">
-        <table className="geospatial-results__table">
+        <table className="usa-table geospatial-results__table">
           <thead>
             <tr>
               <th scope="col">Species</th>
@@ -406,7 +406,7 @@ function FacilityTable({ items }: { items: IpacFacilitySummary[] }) {
   }
   return (
     <div className="geospatial-results__table-wrapper">
-      <table className="geospatial-results__table">
+      <table className="usa-table geospatial-results__table">
         <thead>
           <tr>
             <th scope="col">Name</th>
@@ -476,7 +476,7 @@ function IpacSummaryDetails({ summary }: { summary: IpacSummary }) {
           </p>
         ) : (
           <div className="geospatial-results__table-wrapper">
-            <table className="geospatial-results__table">
+            <table className="usa-table geospatial-results__table">
               <thead>
                 <tr>
                   <th scope="col">Type</th>
@@ -502,7 +502,7 @@ function IpacSummaryDetails({ summary }: { summary: IpacSummary }) {
         <section className="geospatial-results__subsection">
           <h5>Coastal Barriers</h5>
           <div className="geospatial-results__table-wrapper">
-            <table className="geospatial-results__table">
+            <table className="usa-table geospatial-results__table">
               <thead>
                 <tr>
                   <th scope="col">Name / Code</th>
@@ -786,13 +786,13 @@ export function LocationSection({
           value={locationText || ""}
           onChange={(event) => onLocationTextChange(event.target.value)}
           placeholder={placeholder}
-          className="location-card__textarea"
+          className="usa-textarea location-card__textarea"
           rows={rows}
         />
         <div className="location-card__map">
           <div className="location-card__map-header">
             <h4>Draw the project area</h4>
-            <button type="button" className="link-button" onClick={handleClear}>
+            <button type="button" className="usa-button usa-button--unstyled link-button" onClick={handleClear}>
               Clear shape
             </button>
           </div>

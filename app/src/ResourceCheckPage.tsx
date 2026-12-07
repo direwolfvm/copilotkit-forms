@@ -530,12 +530,12 @@ export function ResourceCheckContent() {
                     area. Use the clear option to start over.
                   </p>
                 </div>
-                <button type="button" className="link-button" onClick={handleClearGeometry}>
+                <button type="button" className="usa-button usa-button--unstyled link-button" onClick={handleClearGeometry}>
                   Clear shape
                 </button>
               </div>
               <textarea
-                className="location-card__textarea"
+                className="usa-textarea location-card__textarea"
                 aria-label="Location notes"
                 placeholder="Add optional notes about the location or constraints revealed during screening."
                 value={locationNotes}
@@ -566,6 +566,7 @@ export function ResourceCheckContent() {
                 <label className="form-field">
                   <span>Buffer distance (miles)</span>
                   <input
+                    className="usa-input"
                     type="number"
                     min={0}
                     step={0.1}

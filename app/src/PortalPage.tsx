@@ -873,6 +873,7 @@ function DocumentUploadModal({ isOpen, onDismiss, onSubmit }: DocumentUploadModa
           <div className="document-upload-modal__field">
             <label htmlFor="document-upload-title">Document title</label>
             <input
+              className="usa-input"
               id="document-upload-title"
               ref={titleInputRef}
               type="text"
@@ -885,6 +886,7 @@ function DocumentUploadModal({ isOpen, onDismiss, onSubmit }: DocumentUploadModa
           <div className="document-upload-modal__field">
             <label htmlFor="document-upload-file">File</label>
             <input
+              className="usa-file-input"
               id="document-upload-file"
               ref={fileInputRef}
               type="file"
@@ -3710,7 +3712,7 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                   <ul className="case-steps">
                     {stepGroups.flatMap((group) => group.steps).filter((step) => step.id !== "overview").map((step) => (
                       <li key={step.id} className="case-steps__item">
-                        <button type="button" className="link-button case-steps__link" onClick={() => goToStep(step.id)}>
+                        <button type="button" className="usa-button usa-button--unstyled link-button case-steps__link" onClick={() => goToStep(step.id)}>
                           {step.label}
                         </button>
                         <span className={`case-steps__state${step.done ? " case-steps__state--done" : ""}`}>
@@ -3822,7 +3824,7 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                       <ul className="pic-alert__list">
                         {incompleteSteps.map((step) => (
                           <li key={step.id}>
-                            <button type="button" className="link-button" onClick={() => goToStep(step.id)}>
+                            <button type="button" className="usa-button usa-button--unstyled link-button" onClick={() => goToStep(step.id)}>
                               {step.label}
                             </button>
                             {step.id === "details" ? " (required before you can submit)" : ""}

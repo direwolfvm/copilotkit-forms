@@ -126,6 +126,7 @@ export function NepaReviewSection({
           <label htmlFor={categoricalId}>{categoricalConfig?.title ?? "Categorical Exclusion"}</label>
           {categoricalConfig?.description ? <p className="help-block">{categoricalConfig.description}</p> : null}
           <textarea
+            className="usa-textarea"
             id={categoricalId}
             value={values.nepa_categorical_exclusion_code ?? ""}
             placeholder={categoricalConfig?.placeholder}
@@ -139,6 +140,7 @@ export function NepaReviewSection({
           <label htmlFor={conformanceId}>{conformanceConfig?.title ?? "Conditions for Conformance"}</label>
           {conformanceConfig?.description ? <p className="help-block">{conformanceConfig.description}</p> : null}
           <textarea
+            className="usa-textarea"
             id={conformanceId}
             value={values.nepa_conformance_conditions ?? ""}
             placeholder={conformanceConfig?.placeholder}
@@ -154,6 +156,7 @@ export function NepaReviewSection({
           </label>
           {extraordinaryConfig?.description ? <p className="help-block">{extraordinaryConfig.description}</p> : null}
           <textarea
+            className="usa-textarea"
             id={extraordinaryId}
             value={values.nepa_extraordinary_circumstances ?? ""}
             placeholder={extraordinaryConfig?.placeholder}

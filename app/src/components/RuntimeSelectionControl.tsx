@@ -14,7 +14,7 @@ export default function RuntimeSelectionControl() {
     <label className="runtime-toggle">
       <span className="runtime-toggle__label">Copilot runtime</span>
       <select
-        className="runtime-toggle__select"
+        className="usa-select runtime-toggle__select"
         value={runtimeMode}
         onChange={handleModeChange}
         aria-label="Select Copilot runtime"

@@ -104,7 +104,7 @@ export default function ResourcesPage() {
               placeholder="Search permits..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="resources-page__search-input"
+              className="usa-input resources-page__search-input"
             />
           </div>
           <div className="resources-page__agency-filter">
@@ -113,7 +113,7 @@ export default function ResourcesPage() {
               id="agency-filter"
               value={selectedAgency}
               onChange={(e) => setSelectedAgency(e.target.value)}
-              className="resources-page__select"
+              className="usa-select resources-page__select"
             >
               <option value="all">All Agencies ({permitInventory.length})</option>
               {agencies.map(agency => {
@@ -132,7 +132,7 @@ export default function ResourcesPage() {
               id="status-filter"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value as PermitIntegrationStatusFilter | "all")}
-              className="resources-page__select"
+              className="usa-select resources-page__select"
             >
               <option value="all">All Statuses</option>
               {INTEGRATION_STATUS_OPTIONS.map(status => {
@@ -151,7 +151,7 @@ export default function ResourcesPage() {
               id="source-filter"
               value={selectedSource}
               onChange={(e) => setSelectedSource(e.target.value)}
-              className="resources-page__select"
+              className="usa-select resources-page__select"
             >
               <option value="all">All Permits</option>
               <option value="primary">Major Permits Only</option>

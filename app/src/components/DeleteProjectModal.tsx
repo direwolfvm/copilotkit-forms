@@ -197,42 +197,48 @@ export function DeleteProjectModal({
                 This permanently deletes the project and its portal data (processes, case
                 events, decision payloads, documents, and map data). This cannot be undone.
               </p>
-              <fieldset className="delete-project-modal__options">
-                <legend>Also remove linked permit applications</legend>
-                <label>
+              <fieldset className="usa-fieldset delete-project-modal__options">
+                <legend className="usa-legend">Also remove linked permit applications</legend>
+                <div className="usa-checkbox">
                   <input
+                    className="usa-checkbox__input"
+                    id="delete-project-row-authorization"
                     type="checkbox"
                     checked={deleteRowAuthorization}
                     onChange={(event) => setDeleteRowAuthorization(event.target.checked)}
                   />
-                  <span>
+                  <label className="usa-checkbox__label" htmlFor="delete-project-row-authorization">
                     Delete the Right of Way Authorization (SF-299) application in PermitFast
                     {hasRowAuthorization ? "" : " (none detected)"}
-                  </span>
-                </label>
-                <label>
+                  </label>
+                </div>
+                <div className="usa-checkbox">
                   <input
+                    className="usa-checkbox__input"
+                    id="delete-project-complex-review"
                     type="checkbox"
                     checked={deleteComplexReview}
                     onChange={(event) => setDeleteComplexReview(event.target.checked)}
                   />
-                  <span>
+                  <label className="usa-checkbox__label" htmlFor="delete-project-complex-review">
                     Delete the Complex Review application in ReviewWorks
                     {hasComplexReview ? "" : " (none detected)"}
-                  </span>
-                </label>
-                <label>
+                  </label>
+                </div>
+                <div className="usa-checkbox">
                   <input
+                    className="usa-checkbox__input"
+                    id="delete-project-section106"
                     type="checkbox"
                     checked={withdrawSection106}
                     onChange={(event) => setWithdrawSection106(event.target.checked)}
                   />
-                  <span>
+                  <label className="usa-checkbox__label" htmlFor="delete-project-section106">
                     Withdraw the NHPA Section 106 case in the {SECTION106_SYSTEM_LABEL}
                     {hasSection106 ? "" : " (none detected)"} — their exchange API has no
                     delete, so the case is withdrawn by notification
-                  </span>
-                </label>
+                  </label>
+                </div>
               </fieldset>
               {needsCredentials ? (
                 <div className="delete-project-modal__credentials">
@@ -243,6 +249,7 @@ export function DeleteProjectModal({
                   <label>
                     Email
                     <input
+                      className="usa-input"
                       type="email"
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
@@ -252,6 +259,7 @@ export function DeleteProjectModal({
                   <label>
                     Password
                     <input
+                      className="usa-input"
                       type="password"
                       value={password}
                       onChange={(event) => setPassword(event.target.value)}

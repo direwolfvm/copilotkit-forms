@@ -134,6 +134,7 @@ export function PermittingChecklistSection({
           Add permitting checklist item
         </label>
         <input
+          className="usa-input"
           id="permitting-checklist-input"
           type="text"
           placeholder="Add permit or authorization"
@@ -148,7 +149,7 @@ export function PermittingChecklistSection({
             </option>
           ))}
         </datalist>
-        <button type="submit" className="primary">
+        <button type="submit" className="usa-button primary">
           Add item
         </button>
       </form>
@@ -157,7 +158,7 @@ export function PermittingChecklistSection({
           <p>
             Inventory match: <strong>{selectedPermit.name}</strong>
           </p>
-          <button type="button" className="secondary" onClick={() => setSelectedPermitId(undefined)}>
+          <button type="button" className="usa-button usa-button--outline secondary" onClick={() => setSelectedPermitId(undefined)}>
             Use custom text instead
           </button>
         </div>
@@ -180,7 +181,7 @@ export function PermittingChecklistSection({
       {!hasRowAuthorization ? (
         <div className="checklist-panel__basic-permit">
           <p>Need to track the Right of Way Authorization (SF-299) workflow?</p>
-          <button type="button" className="secondary" onClick={onAddRowAuthorization}>
+          <button type="button" className="usa-button usa-button--outline secondary" onClick={onAddRowAuthorization}>
             Add Right of Way Authorization item
           </button>
         </div>
@@ -194,7 +195,7 @@ export function PermittingChecklistSection({
             </p>
             <button
               type="button"
-              className="secondary"
+              className="usa-button usa-button--outline secondary"
               onClick={() =>
                 onBulkAddFromSeed([
                   "Clean Water Act Section 404 Permit",
@@ -211,15 +212,22 @@ export function PermittingChecklistSection({
             {items.map((item) => (
               <li key={item.id} className={item.completed ? "completed" : undefined}>
                 <div className="checklist-panel__item">
-                  <label>
+                  <div className="usa-checkbox">
                     <input
+                      className="usa-checkbox__input"
+                      id={`permitting-checklist-item-${item.id}`}
                       type="checkbox"
                       checked={item.completed}
                       onChange={() => onToggleItem(item.id)}
                     />
-                    <span>{item.label}</span>
-                    {item.source === "copilot" ? <span className="badge">Copilot</span> : null}
-                  </label>
+                    <label
+                      className="usa-checkbox__label"
+                      htmlFor={`permitting-checklist-item-${item.id}`}
+                    >
+                      <span>{item.label}</span>
+                      {item.source === "copilot" ? <span className="badge">Copilot</span> : null}
+                    </label>
+                  </div>
                   {item.link ? (
                     <Link className="checklist-panel__link" to={item.link.href}>
                       {item.link.label}

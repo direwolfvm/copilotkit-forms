@@ -647,6 +647,7 @@ export default function Section106StartPage() {
                           <p>{task.task ?? task.description}</p>
                         ) : null}
                         <textarea
+                          className="usa-textarea"
                           rows={3}
                           aria-label={`Response to ${task.name ?? "information request"}`}
                           value={taskResponses[task.id] ?? ""}
