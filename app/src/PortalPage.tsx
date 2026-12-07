@@ -85,7 +85,7 @@ import { majorPermits } from "./utils/majorPermits"
 import type { GeometrySource, ProjectGisUpload, UploadedGisFile } from "./types/gis"
 import { createProjectReportPdf } from "./utils/projectReportPdf"
 import { isAutoPopulatedChecklistItem } from "./utils/projectStatus"
-import { useDialogFocus } from "./hooks/useDialogFocus"
+import { Modal } from "./components/Modal"
 
 // Typed to the project form so RJSF 6 accepts it on Form<ProjectFormData>.
 const projectValidator = customizeValidator<ProjectFormData>()
@@ -715,32 +715,12 @@ interface DocumentUploadModalProps {
 }
 
 function DocumentUploadModal({ isOpen, onDismiss, onSubmit }: DocumentUploadModalProps) {
-  const dialogRef = useRef<HTMLDivElement>(null)
-  useDialogFocus(dialogRef, isOpen)
   const titleInputRef = useRef<HTMLInputElement | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const [title, setTitle] = useState("")
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [error, setError] = useState<string | undefined>(undefined)
   const [isSubmitting, setIsSubmitting] = useState(false)
-
-  useEffect(() => {
-    if (!isOpen) {
-      return
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault()
-        onDismiss()
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown)
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown)
-    }
-  }, [isOpen, onDismiss])
 
   useEffect(() => {
     if (!isOpen) {
@@ -751,18 +731,7 @@ function DocumentUploadModal({ isOpen, onDismiss, onSubmit }: DocumentUploadModa
       if (fileInputRef.current) {
         fileInputRef.current.value = ""
       }
-      return
     }
-
-    const { body } = document
-    if (body) {
-      const previousOverflow = body.style.overflow
-      body.style.overflow = "hidden"
-      return () => {
-        body.style.overflow = previousOverflow
-      }
-    }
-    return undefined
   }, [isOpen])
 
   useEffect(() => {
@@ -849,26 +818,14 @@ function DocumentUploadModal({ isOpen, onDismiss, onSubmit }: DocumentUploadModa
   const selectedFileName = selectedFile?.name ?? ""
 
   return (
-    <div className="document-upload-modal__backdrop" role="presentation" onClick={onDismiss}>
-      <div
-        className="document-upload-modal"
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="document-upload-modal-title"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <header className="document-upload-modal__header">
-          <h2 id="document-upload-modal-title">Upload supporting document</h2>
-          <button
-            type="button"
-            className="document-upload-modal__close"
-            onClick={onDismiss}
-            aria-label="Close upload dialog"
-          >
-            ×
-          </button>
-        </header>
+    <Modal
+      headingId="document-upload-modal-title"
+      heading="Upload supporting document"
+      onDismiss={onDismiss}
+      closeLabel="Close upload dialog"
+      width="narrow"
+      className="document-upload-modal"
+    >
         <form className="document-upload-modal__form" onSubmit={handleSubmit} noValidate>
           <div className="document-upload-modal__field">
             <label htmlFor="document-upload-title">Document title</label>
@@ -918,8 +875,7 @@ function DocumentUploadModal({ isOpen, onDismiss, onSubmit }: DocumentUploadModa
             </button>
           </div>
         </form>
-      </div>
-    </div>
+    </Modal>
   )
 }
 
@@ -1020,44 +976,6 @@ function ProcessInformationModal({
   onDismiss,
   onRetry
 }: ProcessInformationModalProps) {
-  const dialogRef = useRef<HTMLDivElement>(null)
-  useDialogFocus(dialogRef, isOpen)
-  useEffect(() => {
-    if (!isOpen) {
-      return
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault()
-        onDismiss()
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown)
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown)
-    }
-  }, [isOpen, onDismiss])
-
-  useEffect(() => {
-    if (!isOpen) {
-      return
-    }
-
-    const { body } = document
-    if (!body) {
-      return
-    }
-
-    const previousOverflow = body.style.overflow
-    body.style.overflow = "hidden"
-
-    return () => {
-      body.style.overflow = previousOverflow
-    }
-  }, [isOpen])
-
   if (!isOpen) {
     return null
   }
@@ -1091,32 +1009,16 @@ function ProcessInformationModal({
   }
 
   return (
-    <div className="process-info-modal__backdrop" role="presentation" onClick={onDismiss}>
-      <div
-        className="process-info-modal"
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="process-info-modal-title"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <header className="process-info-modal__header">
-          <div>
-            <p className="process-info-modal__eyebrow">Pre-screening process</p>
-            <h2 id="process-info-modal-title">Process information</h2>
-          </div>
-          <button
-            type="button"
-            className="process-info-modal__close"
-            onClick={onDismiss}
-            aria-label="Close process information dialog"
-          >
-            ×
-          </button>
-        </header>
-        <div className="process-info-modal__body">{content}</div>
-      </div>
-    </div>
+    <Modal
+      headingId="process-info-modal-title"
+      heading="Process information"
+      eyebrow="Pre-screening process"
+      onDismiss={onDismiss}
+      closeLabel="Close process information dialog"
+      width="medium"
+    >
+      <div className="process-info-modal__body">{content}</div>
+    </Modal>
   )
 }
 

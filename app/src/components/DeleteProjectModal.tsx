@@ -1,6 +1,6 @@
-import { useRef, useState } from "react"
+import { useState } from "react"
 
-import { useDialogFocus } from "../hooks/useDialogFocus"
+import { Modal } from "./Modal"
 
 import {
   deletePortalProject,
@@ -161,35 +161,16 @@ export function DeleteProjectModal({
     setPhase(failed ? "failed" : "done")
   }
 
-  const dialogRef = useRef<HTMLDivElement>(null)
-  useDialogFocus(dialogRef, true, phase === "running" ? undefined : onDismiss)
-
   return (
-    <div className="process-info-modal__backdrop" role="presentation" onClick={phase === "running" ? undefined : onDismiss}>
-      <div
-        className="process-info-modal delete-project-modal"
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="delete-project-modal-title"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <header className="process-info-modal__header">
-          <div>
-            <p className="process-info-modal__eyebrow">Delete project</p>
-            <h2 id="delete-project-modal-title">{projectTitle}</h2>
-          </div>
-          {phase !== "running" ? (
-            <button
-              type="button"
-              className="process-info-modal__close"
-              onClick={onDismiss}
-              aria-label="Close delete project dialog"
-            >
-              ×
-            </button>
-          ) : null}
-        </header>
+    <Modal
+      headingId="delete-project-modal-title"
+      heading={projectTitle}
+      eyebrow="Delete project"
+      onDismiss={phase === "running" ? undefined : onDismiss}
+      closeLabel="Close delete project dialog"
+      width="medium"
+      className="delete-project-modal"
+    >
         <div className="process-info-modal__body">
           {phase === "confirm" ? (
             <>
@@ -327,7 +308,6 @@ export function DeleteProjectModal({
             </>
           )}
         </div>
-      </div>
-    </div>
+    </Modal>
   )
 }
