@@ -107,23 +107,6 @@
 
 /* ---------- Demo disclaimer banner and header (AppHeader) ---------- */
 
-:root[data-design-theme="pic"] .site-banner {
-  background: var(--pic-base-lightest);
-  color: var(--pic-ink);
-  border-bottom: 1px solid var(--pic-base-lighter);
-}
-
-:root[data-design-theme="pic"] .site-banner__message,
-:root[data-design-theme="pic"] .site-banner__message strong {
-  font-size: 0.875rem; /* helper */
-  color: var(--pic-ink);
-}
-
-:root[data-design-theme="pic"] .site-banner__icon {
-  background: var(--pic-ink);
-  color: var(--pic-white);
-}
-
 :root[data-design-theme="pic"] .site-header {
   background: var(--pic-white);
   border-bottom: 1px solid var(--pic-base-lighter);
@@ -337,7 +320,6 @@
   border-left: 4px solid var(--pic-error-dark);
   padding-left: 1rem;
 }
-
 
 /* ---------- Status, flags and notes (Alert) ---------- */
 

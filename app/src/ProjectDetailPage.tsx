@@ -143,10 +143,10 @@ function ProcessTable({ processes }: { processes: ProjectProcessSummary[] }) {
     <table className="project-detail__process-table">
       <thead>
         <tr>
-          <th>Process</th>
-          <th>Status</th>
-          <th>Start</th>
-          <th>Latest Activity</th>
+          <th scope="col">Process</th>
+          <th scope="col">Status</th>
+          <th scope="col">Start</th>
+          <th scope="col">Latest Activity</th>
         </tr>
       </thead>
       <tbody>
@@ -214,10 +214,10 @@ function ProcessRow({ process }: { process: ProjectProcessSummary }) {
             <table className="project-detail__milestones-table">
               <thead>
                 <tr>
-                  <th>Event</th>
-                  <th>Type</th>
-                  <th>Status</th>
-                  <th>Date</th>
+                  <th scope="col">Event</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Date</th>
                 </tr>
               </thead>
               <tbody>
