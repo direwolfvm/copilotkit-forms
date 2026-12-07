@@ -487,6 +487,7 @@ export default function IpacPermitStartPage() {
                     <div className="ipac-start-page__copy-block">
                       <textarea
                         readOnly
+                        aria-label="Project title"
                         value={projectState.formData.title ?? ""}
                         className="ipac-start-page__copy-field"
                       />
@@ -505,6 +506,7 @@ export default function IpacPermitStartPage() {
                     <div className="ipac-start-page__copy-block">
                       <textarea
                         readOnly
+                        aria-label="Project description"
                         value={projectState.formData.description ?? ""}
                         className="ipac-start-page__copy-field ipac-start-page__copy-field--multiline"
                       />

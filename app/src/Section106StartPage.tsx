@@ -647,6 +647,7 @@ export default function Section106StartPage() {
                         ) : null}
                         <textarea
                           rows={3}
+                          aria-label={`Response to ${task.name ?? "information request"}`}
                           value={taskResponses[task.id] ?? ""}
                           onChange={(event) =>
                             setTaskResponses((previous) => ({

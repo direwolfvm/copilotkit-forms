@@ -54,12 +54,14 @@ export default function SharedServicesPage() {
         <input
           type="search"
           className="shared-services-page__search"
+          aria-label="Search shared services"
           placeholder="Search by name, agency, or description\u2026"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
         <select
           className="shared-services-page__category-select"
+          aria-label="Filter by category"
           value={selectedCategory}
           onChange={(event) => setSelectedCategory(event.target.value as SharedServiceCategory | "all")}
         >

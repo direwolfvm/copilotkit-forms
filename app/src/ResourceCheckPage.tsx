@@ -536,6 +536,7 @@ export function ResourceCheckContent() {
               </div>
               <textarea
                 className="location-card__textarea"
+                aria-label="Location notes"
                 placeholder="Add optional notes about the location or constraints revealed during screening."
                 value={locationNotes}
                 onChange={(event) => setLocationNotes(event.target.value)}
