@@ -638,6 +638,40 @@
   gap: 1.5rem;
 }
 
+/* Schema-driven forms use the rjsf-uswds theme. USWDS caps a form at a reading
+   width; these panels lay their own width out. */
+.form-panel .usa-form,
+.permit-start-page__custom-form-shell .usa-form {
+  max-width: none;
+}
+
+/* USWDS paints choices white; these panels have their own surface color. */
+.form-panel .usa-checkbox,
+.form-panel .usa-radio,
+.permit-start-page__custom-form-shell .usa-checkbox,
+.permit-start-page__custom-form-shell .usa-radio {
+  background: transparent;
+}
+
+/* Helper text and the required marker follow the active design theme's colors. */
+.form-panel .usa-hint,
+.permit-start-page__custom-form-shell .usa-hint {
+  color: var(--color-text-muted);
+}
+
+.form-panel .usa-hint--required,
+.permit-start-page__custom-form-shell .usa-hint--required {
+  color: var(--color-danger);
+  text-decoration: none;
+}
+
+/* A nested section or list starts with a legend, and a legend's own top margin
+   does not open a gap above its fieldset, so the wrapper carries the spacing. */
+.usa-form .rjsf-field .rjsf-field-object,
+.usa-form .rjsf-field .rjsf-field-array {
+  margin-top: 1.5rem;
+}
+
 .form-panel__actions {
   display: flex;
   flex-wrap: wrap;

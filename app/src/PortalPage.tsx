@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Link, useParams, useSearchParams } from "react-router-dom"
 import type { ChangeEvent, FormEvent, ReactNode } from "react"
-import Form from "@rjsf/core"
+import { Form } from "./vendor/rjsf-uswds"
+import "./vendor/rjsf-uswds/styles.css"
 import type { IChangeEvent } from "@rjsf/core"
-import validator from "@rjsf/validator-ajv8"
+import { customizeValidator } from "@rjsf/validator-ajv8"
 import { transformProjectFormErrors } from "./utils/formErrors"
-import { PicFieldTemplate } from "./components/PicFieldTemplate"
+import { PicFieldErrorTemplate } from "./components/PicFieldErrorTemplate"
 import { StepSideNav, type StepNavGroup } from "./components/StepSideNav"
 import { ReviewAccordion } from "./components/ReviewAccordion"
 import { CoreReviewSummary } from "./components/CoreReviewSummary"
@@ -85,6 +86,9 @@ import type { GeometrySource, ProjectGisUpload, UploadedGisFile } from "./types/
 import { createProjectReportPdf } from "./utils/projectReportPdf"
 import { isAutoPopulatedChecklistItem } from "./utils/projectStatus"
 import { useDialogFocus } from "./hooks/useDialogFocus"
+
+// Typed to the project form so RJSF 6 accepts it on Form<ProjectFormData>.
+const projectValidator = customizeValidator<ProjectFormData>()
 
 const CUSTOM_ADK_PROXY_URL = "/api/custom-adk/agent"
 const MAJOR_PERMIT_SUMMARIES = majorPermits.map(
@@ -3205,18 +3209,19 @@ function ProjectFormWithCopilot({ showRuntimeWarning }: ProjectFormWithCopilotPr
                 }}
               >
                 <Form<ProjectFormData>
+                  // Not the default "root": the page's mount node already has that id.
+                  idPrefix="project"
                   schema={projectSchema}
                   uiSchema={projectUiSchema}
-                  validator={validator}
+                  validator={projectValidator}
                   formData={formData}
                   onChange={handleChange}
                   onSubmit={handleSubmit}
                   onError={() => setHasAttemptedSave(true)}
                   liveValidate={hasAttemptedSave}
                   showErrorList={false}
-                  noHtml5Validate
                   transformErrors={transformProjectFormErrors}
-                  templates={{ FieldTemplate: PicFieldTemplate }}
+                  templates={{ FieldErrorTemplate: PicFieldErrorTemplate }}
                 >
                   <div className="form-panel__actions">
                     {documentUploadStatus ? (

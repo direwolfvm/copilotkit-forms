@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { ChangeEvent, FormEvent, ReactNode } from "react"
 import { useSearchParams } from "react-router-dom"
-import Form from "@rjsf/core"
+import { Form } from "./vendor/rjsf-uswds"
+import "./vendor/rjsf-uswds/styles.css"
 import type { IChangeEvent } from "@rjsf/core"
 import type { WidgetProps } from "@rjsf/utils"
 import validator from "@rjsf/validator-ajv8"
@@ -865,7 +866,8 @@ function parseDocumentReference(value: unknown): { originalFilename?: string } |
 function DocumentUploadWidget(props: WidgetProps) {
   const [isUploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState<string | undefined>(undefined)
-  const context = props.formContext as Sf299UploadContext | undefined
+  // RJSF 6 hands the form context to widgets through the registry.
+  const context = props.registry.formContext as Sf299UploadContext | undefined
   const reference = parseDocumentReference(props.value)
 
   const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -1136,6 +1138,8 @@ function PermitflowSf299FormModal({
                       <div className="permit-start-page__custom-form-shell">
                         <Form
                           key={activeSection.decisionElementId}
+                          // Not the default "root": the page's mount node already has that id.
+                          idPrefix="sf299"
                           schema={activeSchemaForRjsf}
                           uiSchema={activeUiSchema}
                           formData={drafts[activeSection.decisionElementId] ?? {}}
