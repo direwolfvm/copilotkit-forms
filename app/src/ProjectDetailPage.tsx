@@ -140,7 +140,7 @@ function ProcessTable({ processes }: { processes: ProjectProcessSummary[] }) {
   }
 
   return (
-    <table className="project-detail__process-table">
+    <table className="usa-table usa-table--borderless project-detail__process-table">
       <thead>
         <tr>
           <th scope="col">Process</th>
@@ -211,7 +211,7 @@ function ProcessRow({ process }: { process: ProjectProcessSummary }) {
       {isExpanded && hasMilestones ? (
         <tr className="project-detail__events-row">
           <td colSpan={4}>
-            <table className="project-detail__milestones-table">
+            <table className="usa-table usa-table--borderless project-detail__milestones-table">
               <thead>
                 <tr>
                   <th scope="col">Event</th>

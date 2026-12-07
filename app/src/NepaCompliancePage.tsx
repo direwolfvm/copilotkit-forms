@@ -79,7 +79,7 @@ export default function NepaCompliancePage() {
               placeholder="Search agencies..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="resources-page__search-input"
+              className="usa-input resources-page__search-input"
             />
           </div>
           <div className="resources-page__agency-filter">
@@ -88,7 +88,7 @@ export default function NepaCompliancePage() {
               id="department-filter"
               value={selectedDepartment}
               onChange={(e) => setSelectedDepartment(e.target.value)}
-              className="resources-page__select"
+              className="usa-select resources-page__select"
             >
               <option value="all">All Departments ({nepaAgencies.length})</option>
               {departments.map(dept => {
@@ -107,7 +107,7 @@ export default function NepaCompliancePage() {
               id="status-filter"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="resources-page__select"
+              className="usa-select resources-page__select"
             >
               <option value="all">All Statuses</option>
               {INTEGRATION_STATUS_OPTIONS.map(status => {

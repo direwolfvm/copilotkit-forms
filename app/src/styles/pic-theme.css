@@ -214,8 +214,9 @@
 
 /* ---------- Buttons ---------- */
 
-/* Forward actions (Save, Continue, Submit): success-dark, radius-md, no gradient or shadow. */
-:root[data-design-theme="pic"] :is(.primary, .usa-button:not(.usa-button--outline):not(.secondary):not(.usa-button--unstyled)) {
+/* Forward actions (Save, Continue, Submit): success-dark, radius-md, no gradient or shadow.
+   usa-button--secondary is the USWDS destructive button and keeps its own red. */
+:root[data-design-theme="pic"] :is(.primary, .usa-button:not(.usa-button--outline):not(.secondary):not(.usa-button--unstyled):not(.usa-button--secondary)) {
   background: var(--pic-success-dark);
   border: 2px solid var(--pic-success-dark);
   color: var(--pic-white);
@@ -229,12 +230,24 @@
   min-height: 2.75rem;
 }
 
-:root[data-design-theme="pic"] :is(.primary, .usa-button:not(.usa-button--outline):not(.secondary):not(.usa-button--unstyled)):hover {
+:root[data-design-theme="pic"] :is(.primary, .usa-button:not(.usa-button--outline):not(.secondary):not(.usa-button--unstyled):not(.usa-button--secondary)):hover {
   background: var(--pic-success-dark);
   border-color: var(--pic-ink);
   color: var(--pic-white);
   transform: none;
   box-shadow: none;
+}
+
+/* Destructive actions keep their red and take the same box as the other buttons. */
+:root[data-design-theme="pic"] .usa-button--secondary {
+  border-radius: 0.25rem;
+  box-shadow: none;
+  text-shadow: none;
+  transform: none;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  min-height: 2.75rem;
 }
 
 /* Secondary actions: white with a 2px ink outline. */

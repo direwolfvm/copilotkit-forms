@@ -405,7 +405,7 @@ export default function IpacPermitStartPage() {
       action: (
         <button
           type="button"
-          className="secondary"
+          className="usa-button usa-button--outline secondary"
           onClick={handleCompleteProjectCreated}
           disabled={
             Boolean(workflow?.projectCreatedAt) ||
@@ -427,7 +427,7 @@ export default function IpacPermitStartPage() {
       action: (
         <button
           type="button"
-          className="secondary"
+          className="usa-button usa-button--outline secondary"
           onClick={handleCompleteConsultation}
           disabled={
             Boolean(workflow?.consultationCompletedAt) ||
@@ -489,11 +489,11 @@ export default function IpacPermitStartPage() {
                         readOnly
                         aria-label="Project title"
                         value={projectState.formData.title ?? ""}
-                        className="ipac-start-page__copy-field"
+                        className="usa-textarea ipac-start-page__copy-field"
                       />
                       <button
                         type="button"
-                        className="secondary"
+                        className="usa-button usa-button--outline secondary"
                         onClick={() => handleCopy(projectState.formData.title ?? "", "Project title")}
                         disabled={!projectState.formData.title}
                       >
@@ -508,11 +508,11 @@ export default function IpacPermitStartPage() {
                         readOnly
                         aria-label="Project description"
                         value={projectState.formData.description ?? ""}
-                        className="ipac-start-page__copy-field ipac-start-page__copy-field--multiline"
+                        className="usa-textarea ipac-start-page__copy-field ipac-start-page__copy-field--multiline"
                       />
                       <button
                         type="button"
-                        className="secondary"
+                        className="usa-button usa-button--outline secondary"
                         onClick={() =>
                           handleCopy(projectState.formData.description ?? "", "Project description")
                         }

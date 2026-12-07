@@ -1,3 +1,54 @@
+/* ---------- USWDS base for hand-written controls ----------
+   Inputs, selects, textareas, checkboxes and tables outside the schema-driven
+   forms carry their USWDS class for the base look. Each one sits in a layout
+   that sets its own width and spacing, and the rules further down give it the
+   active design theme's colors. This block turns off the parts of USWDS that
+   assume a stacked usa-form: the full-width block, the reading-width cap, the
+   gap above each control, and the fixed control height. :where() keeps these
+   selectors at one class of specificity so the themed rules below still win. */
+.usa-input:where(:not(.usa-form *)),
+.usa-select:where(:not(.usa-form *)),
+.usa-textarea:where(:not(.usa-form *)),
+.usa-file-input:where(:not(.usa-form *)) {
+  display: inline-block;
+  width: auto;
+  max-width: none;
+  margin-top: 0;
+}
+
+.usa-input:where(:not(.usa-form *)),
+.usa-select:where(:not(.usa-form *)),
+.usa-textarea:where(:not(.usa-form *)) {
+  height: auto;
+  min-height: 2.5rem;
+}
+
+.usa-checkbox:where(:not(.usa-form *)) {
+  background: transparent;
+}
+
+.usa-checkbox__label:where(:not(.usa-form *)),
+.usa-legend:where(:not(.usa-form *)) {
+  font-family: inherit;
+}
+
+.usa-table {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+}
+
+.usa-table :is(th, td) {
+  background-color: transparent;
+}
+
+.usa-table--borderless :is(th, td),
+.usa-table--borderless tbody th[scope="row"] {
+  border-top: 0;
+  border-bottom-color: var(--border);
+  color: inherit;
+}
+
 .app {
   display: block;
   padding: 3rem 0 3.5rem;
@@ -872,7 +923,7 @@
 .runtime-toggle__select {
   border-radius: var(--ui-radius-pill, 999px);
   border: 1px solid var(--border);
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--color-text);
   font-size: 0.8rem;
   padding: 0.2rem 0.75rem;
@@ -1931,6 +1982,7 @@
 }
 
 .location-map__upload-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -1958,8 +2010,22 @@
   opacity: 0.75;
 }
 
+/* The native file input stays in the tab order behind the button-styled label. */
 .location-map__upload-button input[type="file"] {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.location-map__upload-button:focus-within {
+  outline: 0.25rem solid var(--pic-blue-40v, #2491ff);
+  outline-offset: 0;
 }
 
 .location-map__status {
@@ -3108,6 +3174,7 @@
 
 .about-page__table-wrapper th,
 .about-page__table-wrapper td {
+  border: 0;
   padding: 1.1rem 1.25rem;
   text-align: left;
   vertical-align: top;
@@ -3891,7 +3958,7 @@
   width: 100%;
   border-radius: var(--ui-radius-control, 10px);
   border: 1px solid var(--border);
-  background: var(--surface);
+  background-color: var(--surface);
   padding: 0.6rem 0.7rem;
   color: var(--color-text);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -5105,7 +5172,7 @@
   border: 1px solid var(--border);
   border-radius: 0.375rem;
   font-size: 0.9rem;
-  background: var(--card-background);
+  background-color: var(--card-background);
   color: var(--color-text);
 }
 
@@ -5543,7 +5610,7 @@
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--border);
   border-radius: var(--ui-radius-control, 8px);
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--color-text);
   font-size: 0.88rem;
   transition: border-color 0.15s;
@@ -5665,10 +5732,12 @@
 }
 
 .explorer-pagination__size select {
-  padding: 0.25rem 0.4rem;
+  padding: 0.25rem 1.75rem 0.25rem 0.4rem;
+  min-height: 0;
+  background-position: right 0.25rem center;
   border: 1px solid var(--border);
   border-radius: var(--ui-radius-control, 6px);
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--color-text);
   font-size: 0.82rem;
 }

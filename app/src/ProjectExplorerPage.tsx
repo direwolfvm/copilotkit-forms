@@ -257,7 +257,7 @@ export default function ProjectExplorerPage() {
                 <input
                   id="explorer-search"
                   type="text"
-                  className="explorer-filter-input"
+                  className="usa-input explorer-filter-input"
                   placeholder="Search by name or location…"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -269,7 +269,7 @@ export default function ProjectExplorerPage() {
                 </label>
                 <select
                   id="explorer-status"
-                  className="explorer-filter-select"
+                  className="usa-select explorer-filter-select"
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
                 >
@@ -287,7 +287,7 @@ export default function ProjectExplorerPage() {
                 </label>
                 <select
                   id="explorer-sector"
-                  className="explorer-filter-select"
+                  className="usa-select explorer-filter-select"
                   value={sectorFilter}
                   onChange={(e) => setSectorFilter(e.target.value)}
                 >
@@ -305,7 +305,7 @@ export default function ProjectExplorerPage() {
                 </label>
                 <select
                   id="explorer-type"
-                  className="explorer-filter-select"
+                  className="usa-select explorer-filter-select"
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value)}
                 >
@@ -323,7 +323,7 @@ export default function ProjectExplorerPage() {
                 </label>
                 <select
                   id="explorer-sort"
-                  className="explorer-filter-select"
+                  className="usa-select explorer-filter-select"
                   value={sortKey}
                   onChange={(e) => setSortKey(e.target.value as SortKey)}
                 >
@@ -340,7 +340,7 @@ export default function ProjectExplorerPage() {
             </div>
 
             <div className="explorer-table-wrapper">
-              <table className="explorer-table">
+              <table className="usa-table usa-table--borderless explorer-table">
                 <thead>
                   <tr>
                     <th scope="col" className="explorer-table__col--project">Project</th>
@@ -393,6 +393,7 @@ export default function ProjectExplorerPage() {
               <div className="explorer-pagination__size">
                 <label htmlFor="explorer-page-size">Rows per page:</label>
                 <select
+                  className="usa-select"
                   id="explorer-page-size"
                   value={pageSize}
                   onChange={(e) => setPageSize(Number(e.target.value))}

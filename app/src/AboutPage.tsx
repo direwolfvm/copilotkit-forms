@@ -41,7 +41,7 @@ export default function AboutPage() {
           <h2 id="about-standards-heading">Alignment with CEQ Service Delivery Standards</h2>
           <p className="about-page__lead">Each standard is mapped to specific capabilities inside the demo.</p>
           <div className="about-page__table-wrapper">
-            <table>
+            <table className="usa-table usa-table--borderless">
               <caption className="visually-hidden">How HelpPermitMe implements CEQ service delivery standards</caption>
               <thead>
                 <tr>
@@ -95,7 +95,7 @@ export default function AboutPage() {
             systems. HelpPermitMe implements or demonstrates several of these, serving as a model for scalable adoption.
           </p>
           <div className="about-page__table-wrapper">
-            <table>
+            <table className="usa-table usa-table--borderless">
               <caption className="visually-hidden">Status of CEQ minimum functional requirements in HelpPermitMe</caption>
               <thead>
                 <tr>

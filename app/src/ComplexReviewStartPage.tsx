@@ -475,6 +475,7 @@ export default function ComplexReviewStartPage() {
                 <label>
                   Review Works email
                   <input
+                    className="usa-input"
                     type="email"
                     value={authEmail}
                     onChange={(event) => setAuthEmail(event.target.value)}
@@ -484,6 +485,7 @@ export default function ComplexReviewStartPage() {
                 <label>
                   Review Works password
                   <input
+                    className="usa-input"
                     type="password"
                     value={authPassword}
                     onChange={(event) => setAuthPassword(event.target.value)}

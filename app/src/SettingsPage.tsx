@@ -63,7 +63,7 @@ function SettingsDeletePicker({ projects, onClose, onSelect }: SettingsDeletePic
           <label className="settings__field">
             <span className="settings__label">Select a project</span>
             <select
-              className="settings__select"
+              className="usa-select settings__select"
               value={selectedProjectId}
               onChange={(event) =>
                 setSelectedProjectId(event.target.value === "" ? "" : Number(event.target.value))
@@ -80,14 +80,14 @@ function SettingsDeletePicker({ projects, onClose, onSelect }: SettingsDeletePic
           </label>
           <div className="settings__modal-actions">
             <button
-              className="settings__button settings__button--danger"
+              className="usa-button usa-button--secondary settings__button settings__button--danger"
               type="button"
               disabled={!selected}
               onClick={() => selected && onSelect(selected)}
             >
               Continue
             </button>
-            <button className="settings__button settings__button--ghost" type="button" onClick={onClose}>
+            <button className="usa-button usa-button--outline settings__button settings__button--ghost" type="button" onClick={onClose}>
               Cancel
             </button>
           </div>
@@ -176,7 +176,7 @@ export default function SettingsPage() {
               <span className="settings__label">Seasonal theme</span>
               <select
                 id="settings-seasonal-theme-select"
-                className="settings__select"
+                className="usa-select settings__select"
                 value={seasonalTheme}
                 onChange={(event) => setSeasonalTheme(event.target.value as SeasonalTheme)}
               >
@@ -202,7 +202,7 @@ export default function SettingsPage() {
               <span className="settings__label">Theme</span>
               <select
                 id="settings-design-theme-select"
-                className="settings__select"
+                className="usa-select settings__select"
                 value={designTheme}
                 onChange={(event) => setDesignTheme(event.target.value as DesignTheme)}
               >
@@ -234,7 +234,7 @@ export default function SettingsPage() {
 
           <div className="settings__danger-actions">
             <button
-              className="settings__button settings__button--danger"
+              className="usa-button usa-button--secondary settings__button settings__button--danger"
               type="button"
               onClick={() => setShowDeleteModal(true)}
               disabled={isLoadingProjects || (!!projectLoadError && projects.length === 0)}

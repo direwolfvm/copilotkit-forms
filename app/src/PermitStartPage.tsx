@@ -733,6 +733,7 @@ export default function PermitStartPage() {
                 <label>
                   PermitFast email
                   <input
+                    className="usa-input"
                     type="email"
                     value={authEmail}
                     onChange={(event) => setAuthEmail(event.target.value)}
@@ -742,6 +743,7 @@ export default function PermitStartPage() {
                 <label>
                   PermitFast password
                   <input
+                    className="usa-input"
                     type="password"
                     value={authPassword}
                     onChange={(event) => setAuthPassword(event.target.value)}
@@ -916,6 +918,7 @@ function DocumentUploadWidget(props: WidgetProps) {
   return (
     <div className="permit-start-page__file-widget">
       <input
+        className="usa-file-input"
         id={props.id}
         type="file"
         disabled={props.disabled || props.readonly || isUploading}
