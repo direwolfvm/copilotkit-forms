@@ -196,7 +196,7 @@ async function proxyCustomAdkRequest(req, res) {
 //
 // The portal's writes reach PostgREST with the anon key, so the database sees them as `anon` and
 // they succeed only because of the shared project's `<table>_legacy_*` write policies, which are
-// being removed (direwolfvm/copilotkit-forms#280).
+// being removed.
 //
 // When SUPABASE_PORTAL_WRITE_FUNCTION_URL is set, write methods on the six portal tables are
 // forwarded to that Edge Function instead. The function holds the service credential inside

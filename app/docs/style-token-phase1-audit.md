@@ -1,7 +1,7 @@
 # Style Token Migration - Phase 1 Audit (CIO-aligned)
 
 Date: 2026-02-11  
-Scope: `/Users/jke/Github-local/copilotkit-forms/app/src/*.css`
+Scope: `app/src/*.css`
 
 ## 1. Baseline inventory
 
