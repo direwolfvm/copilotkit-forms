@@ -123,8 +123,9 @@ environment.
 ## Deployment
 
 **Live target: cloud.gov** (Node.js buildpack), cf app `helppermitme`, health check
-`https://helppermitme.app.cloud.gov/api/health`. Releases are also published to
-`jeccles-eop/help-permit-me` with the manual **Publish Clean Release** workflow.
+`https://helppermitme.app.cloud.gov/api/health`. The manual
+**Publish Clean Release** workflow also publishes releases to a separate
+deployment repository.
 
 Deploys run from a laptop with the guarded script, which is a dry run unless given `--apply`:
 

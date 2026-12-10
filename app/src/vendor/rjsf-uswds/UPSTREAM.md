@@ -6,7 +6,7 @@ Form that emits USWDS markup directly.
 
 | Field | Value |
 |---|---|
-| Repository | `direwolfvm/uswds-rjsf` |
+| Repository | `uswds-rjsf` |
 | Commit | `2a42bd6` |
 | Source path | `packages/rjsf-uswds/src` |
 | Package version | `0.1.0` |
