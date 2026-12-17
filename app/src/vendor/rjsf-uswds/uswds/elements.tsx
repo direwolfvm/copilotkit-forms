@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react';
-import { classNames } from '../utilities/uswdsOptions.js';
+import { classNames, type UswdsHeadingLevel } from '../utilities/uswdsOptions.js';
 
 /**
  * Minimal presentational primitives emitting the documented USWDS markup
@@ -22,8 +22,26 @@ export function RequiredMarker() {
   );
 }
 
+/**
+ * The line USWDS's form templates open with when a form has required fields,
+ * so the asterisk is explained before it is first used.
+ */
+export function RequiredFieldsNote() {
+  return (
+    <p className="rjsf-uswds-required-note">
+      Required fields are marked with an asterisk (
+      <abbr title="required" className="usa-hint usa-hint--required">
+        *
+      </abbr>
+      ).
+    </p>
+  );
+}
+
 export interface LabelProps {
   htmlFor: string;
+  /** Id of the label itself, for controls that reference it with `aria-labelledby`. */
+  id?: string;
   error?: boolean;
   required?: boolean;
   className?: string;
@@ -31,11 +49,12 @@ export interface LabelProps {
 }
 
 /** `usa-label`, with optional error state and required marker. */
-export function Label({ htmlFor, error, required, className, children }: LabelProps) {
+export function Label({ htmlFor, id, error, required, className, children }: LabelProps) {
   return (
     <label
       className={classNames('usa-label', error && 'usa-label--error', className)}
       htmlFor={htmlFor}
+      id={id}
     >
       {children}
       {required ? <RequiredMarker /> : null}
@@ -48,10 +67,10 @@ export interface ErrorMessageProps {
   children: ReactNode;
 }
 
-/** `usa-error-message` span. */
+/** `usa-error-message` span, announced via `role="alert"` as in the USWDS render. */
 export function ErrorMessage({ id, children }: ErrorMessageProps) {
   return (
-    <span className="usa-error-message" id={id}>
+    <span className="usa-error-message" id={id} role="alert">
       {children}
     </span>
   );
@@ -131,16 +150,23 @@ export function Button({ variant = 'primary', className, type = 'button', ...res
 
 export interface ErrorAlertProps {
   heading: ReactNode;
+  /** Heading element, so the alert can fit the host page's outline. */
+  headingLevel?: UswdsHeadingLevel;
   className?: string;
   children: ReactNode;
 }
 
 /** A USWDS error alert (`usa-alert usa-alert--error`) announced via role=alert. */
-export function ErrorAlert({ heading, className, children }: ErrorAlertProps) {
+export function ErrorAlert({
+  heading,
+  headingLevel: Heading = 'h2',
+  className,
+  children,
+}: ErrorAlertProps) {
   return (
     <div className={classNames('usa-alert', 'usa-alert--error', className)} role="alert">
       <div className="usa-alert__body">
-        <h2 className="usa-alert__heading">{heading}</h2>
+        <Heading className="usa-alert__heading">{heading}</Heading>
         {children}
       </div>
     </div>

@@ -1,5 +1,10 @@
 import { useCallback, type ChangeEvent, type FocusEvent } from 'react';
 import type { FormContextType, RJSFSchema, StrictRJSFSchema, WidgetProps } from '@rjsf/utils';
+import {
+  characterCountInfoId,
+  characterLength,
+  getCharacterCountLimit,
+} from '../utilities/characterCount.js';
 import { widgetDescribedBy } from '../utilities/describedBy.js';
 import { classNames } from '../utilities/uswdsOptions.js';
 
@@ -19,13 +24,20 @@ export default function TextareaWidget<
     autofocus,
     placeholder,
     options,
+    schema,
+    uiSchema,
+    registry,
     rawErrors,
     hideError,
     onChange,
     onBlur,
     onFocus,
   } = props;
-  const hasError = !hideError && Array.isArray(rawErrors) && rawErrors.length > 0;
+  const countLimit = getCharacterCountLimit<T, S, F>(schema, uiSchema, registry);
+  const overLimit = countLimit !== undefined && characterLength(value) > countLimit;
+  // Going over a counted limit shows the error state straight away, as the
+  // USWDS character count does.
+  const hasError = overLimit || (!hideError && Array.isArray(rawErrors) && rawErrors.length > 0);
 
   const handleChange = useCallback(
     ({ target: { value: newValue } }: ChangeEvent<HTMLTextAreaElement>) =>
@@ -45,7 +57,11 @@ export default function TextareaWidget<
     <textarea
       id={id}
       name={htmlName || id}
-      className={classNames('usa-textarea', hasError && 'usa-input--error')}
+      className={classNames(
+        'usa-textarea',
+        countLimit !== undefined && 'usa-character-count__field',
+        hasError && 'usa-input--error',
+      )}
       value={value == null ? '' : value}
       required={required}
       disabled={disabled}
@@ -56,7 +72,9 @@ export default function TextareaWidget<
       onChange={handleChange}
       onBlur={handleBlur}
       onFocus={handleFocus}
-      aria-describedby={widgetDescribedBy(props)}
+      aria-describedby={widgetDescribedBy(props, {
+        extraIds: [countLimit !== undefined ? characterCountInfoId(id) : undefined],
+      })}
       aria-invalid={hasError || undefined}
     />
   );

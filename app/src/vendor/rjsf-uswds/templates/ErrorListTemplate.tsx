@@ -1,12 +1,14 @@
 import { useCallback } from 'react';
-import type {
-  ErrorListProps,
-  FormContextType,
-  RJSFSchema,
-  RJSFValidationError,
-  StrictRJSFSchema,
+import {
+  getUiOptions,
+  type ErrorListProps,
+  type FormContextType,
+  type RJSFSchema,
+  type RJSFValidationError,
+  type StrictRJSFSchema,
 } from '@rjsf/utils';
 import { ErrorAlert } from '../uswds/elements.js';
+import { getUswdsOptions } from '../utilities/uswdsOptions.js';
 
 /**
  * Parses an RJSF error `property` path (JavaScript property accessor
@@ -76,8 +78,11 @@ export default function ErrorListTemplate<
   T = any,
   S extends StrictRJSFSchema = RJSFSchema,
   F extends FormContextType = any,
->({ errors, registry }: ErrorListProps<T, S, F>) {
+>({ errors, registry, uiSchema }: ErrorListProps<T, S, F>) {
   const { idPrefix, idSeparator } = registry.globalFormOptions;
+  const { errorHeadingLevel } = getUswdsOptions(
+    getUiOptions<T, S, F>(uiSchema, registry.globalUiOptions),
+  );
   const handleClick = useCallback((fieldId: string | undefined) => {
     if (fieldId) {
       focusField(fieldId);
@@ -90,7 +95,11 @@ export default function ErrorListTemplate<
   const heading =
     errors.length === 1 ? 'This form has 1 error' : `This form has ${errors.length} errors`;
   return (
-    <ErrorAlert heading={heading} className="rjsf-uswds-error-list">
+    <ErrorAlert
+      heading={heading}
+      headingLevel={errorHeadingLevel}
+      className="rjsf-uswds-error-list"
+    >
       <ul className="usa-list">
         {errors.map((error, index) => {
           const fieldId = errorFieldId(error, idPrefix, idSeparator);

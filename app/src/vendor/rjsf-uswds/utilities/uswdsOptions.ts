@@ -35,6 +35,41 @@ export interface UswdsOptions {
    * else is a literal inserted while typing. Applies to text-like inputs only.
    */
   mask?: string;
+  /**
+   * USWDS character count for a string field with `maxLength`. Textareas show
+   * it automatically (`false` opts out); single-line text inputs show it only
+   * when this is `true`.
+   */
+  characterCount?: boolean;
+  /** Time picker: earliest time offered, as `HH:MM` (default `00:00`). */
+  minTime?: string;
+  /** Time picker: latest time offered, as `HH:MM` (default `23:59`). */
+  maxTime?: string;
+  /** Time picker: minutes between the times offered (default 30). */
+  timeStep?: number;
+  /** Date picker: earliest selectable date, `YYYY-MM-DD`. */
+  minDate?: string;
+  /** Date picker: latest selectable date, `YYYY-MM-DD`. */
+  maxDate?: string;
+  /**
+   * Form-level (root uiSchema): set to `false` to hide the "Required fields
+   * are marked with an asterisk (*)" line shown when a form has required
+   * fields.
+   */
+  requiredNote?: boolean;
+  /**
+   * Form-level (root uiSchema): heading element for the error summary
+   * (`h1`-`h6`, default `h2`), so it fits the host page's heading outline.
+   */
+  errorHeadingLevel?: UswdsHeadingLevel;
+}
+
+export const USWDS_HEADING_LEVELS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const;
+
+export type UswdsHeadingLevel = (typeof USWDS_HEADING_LEVELS)[number];
+
+function isHeadingLevel(value: unknown): value is UswdsHeadingLevel {
+  return typeof value === 'string' && (USWDS_HEADING_LEVELS as readonly string[]).includes(value);
 }
 
 function isUswdsWidth(value: unknown): value is UswdsInputWidth {
@@ -67,6 +102,30 @@ export function getUswdsOptions(uiOptions: UIOptionsType<any, any, any>): UswdsO
   }
   if (typeof candidate.mask === 'string' && candidate.mask.length > 0) {
     result.mask = candidate.mask;
+  }
+  if (typeof candidate.characterCount === 'boolean') {
+    result.characterCount = candidate.characterCount;
+  }
+  if (typeof candidate.minTime === 'string') {
+    result.minTime = candidate.minTime;
+  }
+  if (typeof candidate.maxTime === 'string') {
+    result.maxTime = candidate.maxTime;
+  }
+  if (typeof candidate.timeStep === 'number' && candidate.timeStep >= 1) {
+    result.timeStep = Math.floor(candidate.timeStep);
+  }
+  if (typeof candidate.minDate === 'string') {
+    result.minDate = candidate.minDate;
+  }
+  if (typeof candidate.maxDate === 'string') {
+    result.maxDate = candidate.maxDate;
+  }
+  if (typeof candidate.requiredNote === 'boolean') {
+    result.requiredNote = candidate.requiredNote;
+  }
+  if (isHeadingLevel(candidate.errorHeadingLevel)) {
+    result.errorHeadingLevel = candidate.errorHeadingLevel;
   }
   return result;
 }

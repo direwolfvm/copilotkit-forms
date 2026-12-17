@@ -9,7 +9,9 @@ import {
   type RJSFSchema,
   type StrictRJSFSchema,
 } from '@rjsf/utils';
-import { classNames } from '../utilities/uswdsOptions.js';
+import { RequiredFieldsNote } from '../uswds/elements.js';
+import { schemaHasRequiredFields } from '../utilities/requiredFields.js';
+import { classNames, getUswdsOptions } from '../utilities/uswdsOptions.js';
 
 /**
  * Renders a JSON Schema object as a USWDS form section.
@@ -76,6 +78,13 @@ export default function ObjectFieldTemplate<
       ? `${effectiveTitle} ${arrayItemNumber}`
       : effectiveTitle;
 
+  // The form's root explains the required marker once, as USWDS's own form
+  // templates do, unless the root uiSchema switches the note off.
+  const showRequiredNote =
+    isRoot &&
+    getUswdsOptions(uiOptions).requiredNote !== false &&
+    schemaHasRequiredFields<S>(registry.rootSchema);
+
   const body = (
     <>
       {effectiveDescription ? (
@@ -87,6 +96,7 @@ export default function ObjectFieldTemplate<
           registry={registry}
         />
       ) : null}
+      {showRequiredNote ? <RequiredFieldsNote /> : null}
       {optionalDataControl}
       {properties.map((prop) => prop.content)}
       {canExpand<T, S, F>(schema, uiSchema, formData) ? (
