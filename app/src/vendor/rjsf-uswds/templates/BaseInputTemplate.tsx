@@ -7,6 +7,11 @@ import {
   type StrictRJSFSchema,
 } from '@rjsf/utils';
 import { InputGroup } from '../uswds/elements.js';
+import {
+  characterCountInfoId,
+  characterLength,
+  getCharacterCountLimit,
+} from '../utilities/characterCount.js';
 import { widgetDescribedBy } from '../utilities/describedBy.js';
 import {
   applyInputMask,
@@ -47,13 +52,19 @@ export default function BaseInputTemplate<
     onChangeOverride,
     options,
     schema,
+    uiSchema,
+    registry,
     rawErrors,
     hideError,
     type,
   } = props;
   const inputProps = getInputProps<T, S, F>(schema, type, options);
   const uswds = getUswdsOptions(options);
-  const hasError = !hideError && Array.isArray(rawErrors) && rawErrors.length > 0;
+  const countLimit = getCharacterCountLimit<T, S, F>(schema, uiSchema, registry);
+  const overLimit = countLimit !== undefined && characterLength(value) > countLimit;
+  // Going over a counted limit shows the error state straight away, as the
+  // USWDS character count does.
+  const hasError = overLimit || (!hideError && Array.isArray(rawErrors) && rawErrors.length > 0);
 
   let inputValue: string | number;
   if (inputProps.type === 'number' || inputProps.type === 'integer') {
@@ -95,6 +106,7 @@ export default function BaseInputTemplate<
       type={inputType}
       className={classNames(
         'usa-input',
+        countLimit !== undefined && 'usa-character-count__field',
         mask && 'usa-masked',
         hasError && 'usa-input--error',
         widthClass,
@@ -106,11 +118,13 @@ export default function BaseInputTemplate<
       autoFocus={autofocus}
       placeholder={placeholder}
       maxLength={mask ? mask.length : undefined}
-      inputMode={mask && !maskHasLetterSlots(mask) ? 'numeric' : undefined}
+      inputMode={mask ? (maskHasLetterSlots(mask) ? 'text' : 'numeric') : undefined}
       onChange={onChangeOverride || handleChange}
       onBlur={handleBlur}
       onFocus={handleFocus}
-      aria-describedby={widgetDescribedBy(props)}
+      aria-describedby={widgetDescribedBy(props, {
+        extraIds: [countLimit !== undefined ? characterCountInfoId(id) : undefined],
+      })}
       aria-invalid={hasError || undefined}
       step={inputProps.step}
       min={inputProps.min}

@@ -1,4 +1,5 @@
 import {
+  getSchemaType,
   getTemplate,
   getUiOptions,
   type ArrayFieldItemTemplateProps,
@@ -30,7 +31,9 @@ export default function ArrayFieldItemTemplate<
     registry,
     uiOptions,
   );
-  const isScalarItem = typeof schema.type === 'string' && SCALAR_TYPES.has(schema.type);
+  // getSchemaType reads nullable types such as ['string', 'null'] as 'string'.
+  const itemType = getSchemaType<S>(schema);
+  const isScalarItem = typeof itemType === 'string' && SCALAR_TYPES.has(itemType);
 
   return (
     <div

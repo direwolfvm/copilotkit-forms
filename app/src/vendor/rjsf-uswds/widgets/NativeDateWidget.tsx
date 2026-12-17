@@ -7,14 +7,12 @@ import {
 } from '@rjsf/utils';
 
 /**
- * Renders `format: date` strings as a native date input styled as a USWDS
- * text input.
- *
- * Design note: the USWDS date-picker pattern relies on USWDS's imperative
- * JavaScript enhancing the DOM outside React, which breaks RJSF's
- * controlled-form model, so this theme deliberately uses the native control.
+ * A native `<input type="date">` styled as a USWDS text input, for forms that
+ * prefer the browser's own date control. Opt in per field with
+ * `ui:widget: 'NativeDateWidget'`; `format: date` uses the USWDS memorable
+ * date by default.
  */
-export default function DateWidget<
+export default function NativeDateWidget<
   T = any,
   S extends StrictRJSFSchema = RJSFSchema,
   F extends FormContextType = any,

@@ -1,13 +1,23 @@
 import {
   getTemplate,
   getUiOptions,
+  titleId,
   type FieldTemplateProps,
   type FormContextType,
   type RJSFSchema,
   type StrictRJSFSchema,
 } from '@rjsf/utils';
+import { CharacterCountStatus } from '../uswds/CharacterCountStatus.js';
 import { Fieldset, Label } from '../uswds/elements.js';
-import { getWidgetKind } from '../utilities/widgetKind.js';
+import {
+  characterCountInfoId,
+  characterLength,
+  getCharacterCountLimit,
+} from '../utilities/characterCount.js';
+import { getWidgetKind, usesMemorableDate } from '../utilities/widgetKind.js';
+import DatePickerWidget, { DatePickerHint } from '../widgets/DatePickerWidget.js';
+import { MemorableDateHint } from '../widgets/MemorableDateWidget.js';
+import TextareaWidget from '../widgets/TextareaWidget.js';
 import { classNames } from '../utilities/uswdsOptions.js';
 
 /**
@@ -15,9 +25,10 @@ import { classNames } from '../utilities/uswdsOptions.js';
  * (label, description, control, errors, help) onto USWDS form-group markup:
  *
  * - single controls get `usa-form-group` > `usa-label` + `usa-hint` +
- *   `usa-error-message` + control
- * - grouped controls (radio groups, checkbox groups) get a `fieldset` with a
- *   `legend` instead of a `label`
+ *   `usa-error-message` + control, wrapped in `usa-character-count` with a
+ *   live status when the field counts characters
+ * - grouped controls (radio groups, checkbox groups, memorable dates) get a
+ *   `fieldset` with a `legend` instead of a `label`
  * - boolean checkboxes label themselves, so the template only provides the
  *   group wrapper and error/help placement
  * - objects and arrays provide their own section presentation via their
@@ -42,6 +53,7 @@ export default function FieldTemplate<
     hideError,
     classNames: uiClassNames,
     style,
+    formData,
     schema,
     uiSchema,
     registry,
@@ -58,7 +70,23 @@ export default function FieldTemplate<
   }
 
   const kind = getWidgetKind<T, S, F>(schema, uiSchema, registry);
-  const hasError = !hideError && Array.isArray(rawErrors) && rawErrors.length > 0;
+  // An anyOf/oneOf field renders an option selector with its own id (enum-like
+  // unions render as an ordinary select and keep the field id). Point the
+  // label at that selector so it has an accessible name.
+  let labelFor = id;
+  if ((schema.oneOf || schema.anyOf) && !registry.schemaUtils.isSelect(schema)) {
+    labelFor = `${id}${schema.oneOf ? '__oneof_select' : '__anyof_select'}`;
+  }
+  // The USWDS character count wraps the form group and adds its status after
+  // it. A textarea a consumer has replaced with their own widget is left
+  // alone, since the count is automatic there.
+  let countLimit = getCharacterCountLimit<T, S, F>(schema, uiSchema, registry);
+  if (uiOptions.widget === 'textarea' && registry.widgets.TextareaWidget !== TextareaWidget) {
+    countLimit = undefined;
+  }
+  const countLength = characterLength(formData);
+  const overLimit = countLimit !== undefined && countLength > countLimit;
+  const hasError = overLimit || (!hideError && Array.isArray(rawErrors) && rawErrors.length > 0);
   const groupClassName = classNames(
     'usa-form-group',
     hasError && 'usa-form-group--error',
@@ -73,6 +101,9 @@ export default function FieldTemplate<
       <div className={groupClassName} style={style}>
         <Fieldset legend={label} required={required}>
           {description}
+          {usesMemorableDate<T, S, F>(schema, uiSchema, registry) ? (
+            <MemorableDateHint id={id} />
+          ) : null}
           {errors}
           {children}
           {help}
@@ -93,16 +124,32 @@ export default function FieldTemplate<
     content = (
       <div className={groupClassName} style={style}>
         {label ? (
-          <Label htmlFor={id} error={hasError} required={required}>
+          <Label htmlFor={labelFor} id={titleId(id)} error={hasError} required={required}>
             {label}
           </Label>
         ) : null}
         {description}
+        {uiOptions.widget === 'DatePickerWidget' &&
+        registry.widgets.DatePickerWidget === DatePickerWidget ? (
+          <DatePickerHint id={id} />
+        ) : null}
         {errors}
         {children}
         {help}
       </div>
     );
+    if (countLimit !== undefined) {
+      content = (
+        <div className="usa-character-count" data-maxlength={countLimit}>
+          {content}
+          <CharacterCountStatus
+            id={characterCountInfoId(id)}
+            length={countLength}
+            maxLength={countLimit}
+          />
+        </div>
+      );
+    }
   } else {
     // Objects, arrays and custom fields handle their own presentation.
     content = (

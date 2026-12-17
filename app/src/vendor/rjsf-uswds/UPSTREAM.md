@@ -7,11 +7,11 @@ Form that emits USWDS markup directly.
 | Field | Value |
 |---|---|
 | Repository | `uswds-rjsf` |
-| Commit | `2a42bd6` |
+| Commit | `70bc348` |
 | Source path | `packages/rjsf-uswds/src` |
 | Package version | `0.1.0` |
 | Declared license | `Apache-2.0` |
-| Imported | `2026-12-07` |
+| Imported | `2026-12-17` |
 
 The package is not published to the npm registry, so the app compiles this
 source itself (import from `app/src/vendor/rjsf-uswds`). It adds no dependency: its

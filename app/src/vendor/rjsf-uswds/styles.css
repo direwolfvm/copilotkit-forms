@@ -65,3 +65,9 @@
 .rjsf-uswds-error-list ul.usa-list {
   margin-top: 0.5rem;
 }
+
+/* The control that clears a chosen file sits just under the drop zone
+   rather than at usa-form's submit-button distance. */
+.usa-form .rjsf-uswds-file-remove {
+  margin-top: 0.5rem;
+}
